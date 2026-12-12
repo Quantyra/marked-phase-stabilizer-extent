@@ -2,8 +2,8 @@
   "paper_slug": "marked-phase-stabilizer-extent",
   "paper_id": "P025",
   "story_id": "S037",
-  "version": "0.9.0-draft",
-  "recorded_utc": "2026-12-12T20:47:40.446574+00:00",
+  "version": "1.0.0",
+  "recorded_utc": "2026-12-12T20:57:35.809539+00:00",
   "method": "Separate provider-native AI reviews on the exact final mathematical snapshot: AGY Gemini 4 Neon XHigh (execution, reproducibility, and packaging hygiene with live `python -u -B -W error verify.py` and isolated deterministic Tectonic rebuild), Anthropic Claude Fable 5.2 (line-by-line proofs and quantifiers), and Grok 4.7 (adversarial scope and web-verified primary literature), following initial Codex `gpt-6.3-astra` Round-04 GO. Agent review is not human peer review, Lean certification, or global novelty certification.",
   "reviewed_mathematical_snapshot_commit": "7f2ecaf72be30d6ee498889b2f76fe6bc9788599",
   "reviewed_source_files_sha256": {
@@ -18,7 +18,7 @@
     "manuscript.tex": "b5a07e151da7a492e9bcfb57d9158e5c17cda0d89d364b611109303b67dfa2c9",
     "verify.py": "d118ae8005a6b441139a03a7cab83e9cc1fb17c137145a833fdd5304cac204d5"
   },
-  "root_commit_binding": "Every reviewed mathematical, verification, PDF, and metadata file matches exact committed Git blob bytes at `reviewed_mathematical_snapshot_commit` and remains byte-for-byte unchanged after appending review evidence.",
+  "root_commit_binding": "All core mathematical, executable, PDF, Lean-plan, and repository-config files (`manuscript.tex`, `manuscript.pdf`, `verify.py`, `lean-certification-plan.md`, `LICENSE`, `.gitignore`, `.gitattributes`) remain byte-for-byte identical to `reviewed_mathematical_snapshot_commit` in `v1.0.0`; only release version/DOI metadata (`CITATION.cff`, `.zenodo.json`, `README.md`) and review evidence (`review.md`, `review-evidence.json`, `reviews/`) were updated for public `v1.0.0` release.",
   "initial_draft_review_astra63": {
     "model": "gpt-6.3-astra (Codex CLI)",
     "final_round": "round-04",
@@ -87,5 +87,26 @@
   ],
   "ordinary_BPP_vs_BQP": "STRICTLY_OPEN",
   "formal_status": "Informal AI-assisted mathematical preprint with executable pure-Python checks; no Lean formalization or external human peer review.",
-  "clock": "Manuscript SOURCE_DATE_EPOCH=1797033600 corresponds to 2026-12-12T00:00:00Z."
+  "clock": "Manuscript SOURCE_DATE_EPOCH=1797033600 corresponds to 2026-12-12T00:00:00Z.",
+  "reserved_doi": "10.5281/zenodo.25136196",
+  "concept_doi": "10.5281/zenodo.25136195",
+  "v1_release_metadata_delta": {
+    "core_mathematical_files_unchanged": true,
+    "unchanged_core_files_sha256": {
+      "manuscript.tex": "b5a07e151da7a492e9bcfb57d9158e5c17cda0d89d364b611109303b67dfa2c9",
+      "manuscript.pdf": "d3c958b4bbc0dfb79d0a6f6386579b5b6709b7313dda71a8e6934f4338e67133",
+      "verify.py": "d118ae8005a6b441139a03a7cab83e9cc1fb17c137145a833fdd5304cac204d5",
+      "lean-certification-plan.md": "1f1166d0167f36da7f6a9caccf81d7c224d58d342da238559b22dc3dd53a32b4",
+      "LICENSE": "02ebe535bd31a7e7010e24893e0de8e962a0949e190f8e2c16706116288629cc",
+      ".gitignore": "b2c0e0e54979e75cc2929ab14d3cd72c06cdd84c0f781455889a54f0fa8ac9c6",
+      ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6"
+    },
+    "metadata_only_files_updated_for_v1": [
+      "CITATION.cff",
+      ".zenodo.json",
+      "README.md",
+      "review.md",
+      "review-evidence.json"
+    ]
+  }
 }

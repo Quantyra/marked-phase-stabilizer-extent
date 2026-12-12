@@ -1,6 +1,6 @@
 # Exact Stabilizer Extent and Multiplicativity of Single-Marked Multi-Controlled Phase States, Overlapping CCZ Stars, and Period-3 Resource States
 
-**Author:** Daniel Fredriksen (Quantyra Inc., ORCID [0009-0002-9123-7435](https://orcid.org/0009-0002-9123-7435)) · [Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Prospective Lean plan](lean-certification-plan.md)
+**Author:** Daniel Fredriksen (Quantyra Inc., ORCID [0009-0002-9123-7435](https://orcid.org/0009-0002-9123-7435)) · [Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Prospective Lean plan](lean-certification-plan.md) · DOI: [10.5281/zenodo.25136196](https://doi.org/10.5281/zenodo.25136196)
 
 ## Summary
 

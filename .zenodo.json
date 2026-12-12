@@ -11,7 +11,7 @@
     }
   ],
   "license": "CC-BY-4.0",
-  "version": "0.9.0-draft",
+  "version": "1.0.0",
   "keywords": [
     "stabilizer extent",
     "magic states",
@@ -55,7 +55,13 @@
       "identifier": "10.48550/arXiv.1510.02619",
       "scheme": "doi",
       "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/Quantyra/marked-phase-stabilizer-extent/tree/v1.0.0",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
     }
   ],
-  "publication_date": "2026-12-12"
+  "publication_date": "2026-12-12",
+  "doi": "10.5281/zenodo.25136196"
 }
