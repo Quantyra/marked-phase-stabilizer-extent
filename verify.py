@@ -16,7 +16,7 @@ Checks performed (categorized by arithmetic exactness):
    - Theorem 1: Exhaustive exact integer dual check (u - 4)^2 + v^2 <= 9 * 2^j over all
      16,933 patterns at k = 4 (confirming equality counts: j=0 -> 1, j=2 -> 1, j=4 -> 36),
      plus exact Fraction primal/dual identities for even k in {4, 6, 8, 10} and exact
-     Q(sqrt(2)) verification for k = 5.
+     Q(sqrt(2)) primal, dual, and witness-norm identities for k = 5.
    - Theorem 2: Exact rational entry-by-entry 3-design verification of
      E[|phi><phi|^{otimes 3}] = P_{Sym^3} / C(d + 2, 3) on Stab_1 (6 states, 64 entries)
      and Stab_2 (60 states, 4,096 entries), plus exact norm checks ||omega||^2 <= 8/3 < 2*sqrt(2) < 4.
@@ -36,11 +36,12 @@ Checks performed (categorized by arithmetic exactness):
 2. Double-precision floating-point cross-checks:
    - Vector-level checks of |psi_k> and |omega_k> for k = 4, 5, 6, 8; period-3 identities
      xi(|R>) = (cos(pi/24)/cos(pi/8))^2 = ((sqrt(2)+sqrt(3)-1)/2)^2 < xi(|T>);
-   - Cross-check of `Alg R-Clif` and scale-adaptive `PlanarFisherKasteleyn` (`Alg FK-Join`)
-     against the exact Z[omega] gadget probabilities (tolerance < 1e-12);
+   - Cross-check of `Alg R-Clif` and combinatorial-rotation `PlanarFisherKasteleyn`
+     (`Alg FK-Join`) against the exact Z[omega] gadget probabilities (tolerance < 1e-12);
    - Cross-check of `Alg FK-Join` against 2^9 brute force on a degree-4 non-Clifford
-     complex-coupling 3x3 planar grid across 4 correlation subsets and 5 coordinate scales
-     (1.0, 0.1, 0.05, 0.01, 0.001) using scale-protected error |z_pf - z_bf|/max(1, |z_bf|).
+     complex-coupling 3x3 planar grid across 4 correlation subsets, 5 uniform coordinate
+     scales (1.0..0.001), and 3 sheared affine embeddings ((c+r, 0.01*r), (c+2*r, 0.1*r),
+     (c+0.5*r, 0.01*r)) using scale-protected error |z_pf - z_bf|/max(1, |z_bf|).
 
 3. Seeded empirical Monte Carlo benchmark:
    - `Alg Slice-CCZ` on a connected 60-variable, 54-cubic-term scaled cubic exponential sum
@@ -583,10 +584,12 @@ def pfaffian_complex(mat):
 
 class PlanarFisherKasteleyn:
     """
-    Scale-adaptive Fisher-Kasteleyn Pfaffian S-join solver for straight-line planar
-    embeddings of simple graphs with maximum degree <= 4 and positive edge lengths.
-    Local splitting and Fisher terminal offsets are scaled relative to local/global
-    minimum edge lengths so uniform coordinate rescalings preserve the rotation system.
+    Purely combinatorial rotation-system Fisher-Kasteleyn Pfaffian S-join solver for
+    straight-line planar embeddings of simple graphs with maximum degree <= 4.
+    Coordinates are used ONLY once to extract the initial counterclockwise cyclic edge
+    ordering at each vertex; vertex splitting (deg 4 -> two deg 3), leaf peeling,
+    Fisher terminal gadget expansion, face tracing, and Kasteleyn orientation are all
+    purely combinatorial (completely invariant under rescaling and affine shear).
     """
     def __init__(self, coords, edges):
         self.orig_n = len(coords)
@@ -599,133 +602,143 @@ class PlanarFisherKasteleyn:
             ux, uy = coords[u]
             adj[u].sort(key=lambda item: math.atan2(coords[item[0]][1] - uy, coords[item[0]][0] - ux))
 
-        h_coords = []
+        # Step 1: Combinatorial degree-4 vertex splitting preserving cyclic rotation order
+        h_n = 0
         port_to_h = {}
-        h_edges = []
+        h_edges = []       # list of (u, v, orig_eid_or_-1)
+        h_rot_specs = {}   # h_vertex -> list of ('orig', orig_eid) or ('bridge', h_eidx)
         for u in range(self.orig_n):
-            ux, uy = coords[u]
             deg = len(adj[u])
             if deg <= 3:
-                hu = len(h_coords)
-                h_coords.append((ux, uy))
+                hu = h_n; h_n += 1
+                h_rot_specs[hu] = []
                 for _, eid in adj[u]:
                     port_to_h[(u, eid)] = hu
+                    h_rot_specs[hu].append(('orig', eid))
             elif deg == 4:
-                (n0, e0), (n1, e1), (n2, e2), (n3, e3) = adj[u]
-                local_min = min(math.hypot(coords[nb][0] - ux, coords[nb][1] - uy) for nb, _ in adj[u])
-                assert local_min > 0.0, "Degenerate zero-length edge in planar embedding"
-                split_off = 0.08 * local_min
-
-                def uvec(nb):
-                    dx, dy = coords[nb][0] - ux, coords[nb][1] - uy
-                    L = math.hypot(dx, dy)
-                    return dx / L, dy / L
-
-                u0, u1, u2, u3 = uvec(n0), uvec(n1), uvec(n2), uvec(n3)
-                dA = (u0[0] + u1[0], u0[1] + u1[1])
-                dB = (u2[0] + u3[0], u2[1] + u3[1])
-
-                def norm_off(dv, fallback):
-                    L = math.hypot(dv[0], dv[1])
-                    if L < 1e-9:
-                        return fallback[0] * split_off, fallback[1] * split_off
-                    return dv[0] / L * split_off, dv[1] / L * split_off
-
-                offA = norm_off(dA, (u0[0], u0[1]))
-                offB = norm_off(dB, (-offA[0], -offA[1]))
-                hA = len(h_coords); h_coords.append((ux + offA[0], uy + offA[1]))
-                hB = len(h_coords); h_coords.append((ux + offB[0], uy + offB[1]))
+                (_, e0), (_, e1), (_, e2), (_, e3) = adj[u]
+                hA = h_n; h_n += 1
+                hB = h_n; h_n += 1
+                b_idx = len(h_edges)
+                h_edges.append((hA, hB, -1))
                 port_to_h[(u, e0)] = hA; port_to_h[(u, e1)] = hA
                 port_to_h[(u, e2)] = hB; port_to_h[(u, e3)] = hB
-                h_edges.append((hA, hB, -1))
+                h_rot_specs[hA] = [('orig', e0), ('orig', e1), ('bridge', b_idx)]
+                h_rot_specs[hB] = [('orig', e2), ('orig', e3), ('bridge', b_idx)]
             else:
                 raise ValueError(f"Degree {deg} > 4 unsupported")
-        for eid, (u, v) in enumerate(self.orig_edges):
-            h_edges.append((port_to_h[(u, eid)], port_to_h[(v, eid)], eid))
 
-        active_v = set(range(len(h_coords)))
-        active_e = list(range(len(h_edges)))
+        orig_to_hidx = {}
+        for eid, (u, v) in enumerate(self.orig_edges):
+            idx = len(h_edges)
+            h_edges.append((port_to_h[(u, eid)], port_to_h[(v, eid)], eid))
+            orig_to_hidx[eid] = idx
+
+        # Build explicit CCW cyclic edge-index lists at each h-vertex
+        h_rot = {}
+        for hv in range(h_n):
+            rot = []
+            for kind, ref in h_rot_specs[hv]:
+                hidx = orig_to_hidx[ref] if kind == 'orig' else ref
+                a, b, _ = h_edges[hidx]
+                nb = b if a == hv else a
+                rot.append((nb, hidx))
+            h_rot[hv] = rot
+
+        # Step 2: Combinatorial leaf peeling (deleting degree <= 1 vertices preserves cyclic order)
+        active_v = set(range(h_n))
+        active_e = set(range(len(h_edges)))
         while True:
-            deg_map = {v: 0 for v in active_v}
-            for idx in active_e:
-                a, b, _ = h_edges[idx]
-                deg_map[a] += 1; deg_map[b] += 1
-            rm = {v for v, dg in deg_map.items() if dg <= 1}
+            rm = {v for v in active_v if len(h_rot[v]) <= 1}
             if not rm:
                 break
             active_v -= rm
-            active_e = [idx for idx in active_e if h_edges[idx][0] not in rm and h_edges[idx][1] not in rm]
+            for v in rm:
+                for nb, idx in h_rot[v]:
+                    active_e.discard(idx)
+                    if nb in active_v:
+                        h_rot[nb] = [(x, i) for (x, i) in h_rot[nb] if i != idx]
+                del h_rot[v]
 
         self.has_cycles = len(active_v) > 0
         if not self.has_cycles:
             self.n_f = 0
             return
 
-        h_adj = {v: [] for v in active_v}
-        for idx in active_e:
-            a, b, eid = h_edges[idx]
-            h_adj[a].append((b, idx)); h_adj[b].append((a, idx))
-        for v in active_v:
-            vx, vy = h_coords[v]
-            h_adj[v].sort(key=lambda item: math.atan2(h_coords[item[0]][1] - vy, h_coords[item[0]][0] - vx))
+        # Step 3: Purely combinatorial Fisher terminal-gadget expansion
+        self.n_f = 0
+        self.f_edges = []   # list of (u, v, 'int'|'ext', orig_eid_or_-1)
+        self.f_rot = []     # CCW list of (nb, f_eidx) at each dimer vertex
+        port_node = {}      # (h_v, h_eidx) -> dimer port vertex
 
-        h_min_len = min(
-            math.hypot(h_coords[h_edges[idx][0]][0] - h_coords[h_edges[idx][1]][0],
-                       h_coords[h_edges[idx][0]][1] - h_coords[h_edges[idx][1]][1])
-            for idx in active_e
-        )
-        assert h_min_len > 0.0
-        r_outer = 0.15 * h_min_len
-        r_inner = 0.06 * h_min_len
+        def add_f_vert():
+            vid = self.n_f
+            self.n_f += 1
+            self.f_rot.append([])
+            return vid
 
-        self.f_coords = []
-        self.f_edges = []
-        port_node = {}
+        def add_f_edge(u, v, kind, eid):
+            eidx = len(self.f_edges)
+            self.f_edges.append((u, v, kind, eid))
+            return eidx
+
+        # Create external edges last, or record slots in f_rot and fill after allocating ext edge IDs
+        ext_slot_at_port = {}  # port_vid -> (h_eidx, slot_index_in_f_rot)
         for v in sorted(active_v):
-            vx, vy = h_coords[v]
-            inc = h_adj[v]
+            inc = h_rot[v]
             if len(inc) == 2:
-                ps = []
-                for nb, idx in inc:
-                    ang = math.atan2(h_coords[nb][1] - vy, h_coords[nb][0] - vx)
-                    pid = len(self.f_coords)
-                    self.f_coords.append((vx + r_outer * math.cos(ang), vy + r_outer * math.sin(ang)))
-                    port_node[(v, idx)] = pid
-                    ps.append(pid)
-                self.f_edges.append((ps[0], ps[1], 'int', -1))
+                (_, i0), (_, i1) = inc
+                p0, p1 = add_f_vert(), add_f_vert()
+                port_node[(v, i0)] = p0
+                port_node[(v, i1)] = p1
+                ei = add_f_edge(p0, p1, 'int', -1)
+                self.f_rot[p0] = [None, (p1, ei)]
+                self.f_rot[p1] = [None, (p0, ei)]
+                ext_slot_at_port[p0] = (i0, 0)
+                ext_slot_at_port[p1] = (i1, 0)
             elif len(inc) == 3:
-                ps, qs = [], []
-                for nb, idx in inc:
-                    ang = math.atan2(h_coords[nb][1] - vy, h_coords[nb][0] - vx)
-                    pid = len(self.f_coords)
-                    self.f_coords.append((vx + r_outer * math.cos(ang), vy + r_outer * math.sin(ang)))
-                    qid = len(self.f_coords)
-                    self.f_coords.append((vx + r_inner * math.cos(ang), vy + r_inner * math.sin(ang)))
-                    port_node[(v, idx)] = pid
-                    ps.append(pid); qs.append(qid)
-                    self.f_edges.append((pid, qid, 'int', -1))
-                self.f_edges.append((qs[0], qs[1], 'int', -1))
-                self.f_edges.append((qs[1], qs[2], 'int', -1))
-                self.f_edges.append((qs[2], qs[0], 'int', -1))
+                (_, i0), (_, i1), (_, i2) = inc
+                p0, p1, p2 = add_f_vert(), add_f_vert(), add_f_vert()
+                q0, q1, q2 = add_f_vert(), add_f_vert(), add_f_vert()
+                port_node[(v, i0)] = p0
+                port_node[(v, i1)] = p1
+                port_node[(v, i2)] = p2
+                s0 = add_f_edge(p0, q0, 'int', -1)
+                s1 = add_f_edge(p1, q1, 'int', -1)
+                s2 = add_f_edge(p2, q2, 'int', -1)
+                t01 = add_f_edge(q0, q1, 'int', -1)
+                t12 = add_f_edge(q1, q2, 'int', -1)
+                t20 = add_f_edge(q2, q0, 'int', -1)
+                self.f_rot[p0] = [None, (q0, s0)]
+                self.f_rot[p1] = [None, (q1, s1)]
+                self.f_rot[p2] = [None, (q2, s2)]
+                ext_slot_at_port[p0] = (i0, 0)
+                ext_slot_at_port[p1] = (i1, 0)
+                ext_slot_at_port[p2] = (i2, 0)
+                # Exact CCW cyclic order around inner triangle vertices q0, q1, q2:
+                self.f_rot[q0] = [(p0, s0), (q1, t01), (q2, t20)]
+                self.f_rot[q1] = [(p1, s1), (q2, t12), (q0, t01)]
+                self.f_rot[q2] = [(p2, s2), (q0, t20), (q1, t12)]
             else:
                 raise RuntimeError(len(inc))
-        for idx in active_e:
-            a, b, eid = h_edges[idx]
-            self.f_edges.append((port_node[(a, idx)], port_node[(b, idx)], 'ext', eid))
 
-        self.n_f = len(self.f_coords)
+        for hidx in sorted(active_e):
+            a, b, eid = h_edges[hidx]
+            pa = port_node[(a, hidx)]
+            pb = port_node[(b, hidx)]
+            feidx = add_f_edge(pa, pb, 'ext', eid)
+            _, sa = ext_slot_at_port[pa]
+            _, sb = ext_slot_at_port[pb]
+            self.f_rot[pa][sa] = (pb, feidx)
+            self.f_rot[pb][sb] = (pa, feidx)
+
         self.orient = self._kasteleyn_orientation()
         self.pf0 = self._eval_pf({eid: 0.0 for eid in range(len(self.orig_edges))})
         assert abs(abs(self.pf0) - 1.0) < 1e-9
 
     def _kasteleyn_orientation(self):
         n = self.n_f
-        adj = [[] for _ in range(n)]
-        for eidx, (u, v, _, _) in enumerate(self.f_edges):
-            adj[u].append((v, eidx)); adj[v].append((u, eidx))
-        for u in range(n):
-            ux, uy = self.f_coords[u]
-            adj[u].sort(key=lambda item: math.atan2(self.f_coords[item[0]][1] - uy, self.f_coords[item[0]][0] - ux))
+        adj = self.f_rot
         pos_in_adj = [{eidx: idx for idx, (_, eidx) in enumerate(adj[u])} for u in range(n)]
         orient = [0] * len(self.f_edges)
         comp_id = [-1] * n
@@ -747,6 +760,7 @@ class PlanarFisherKasteleyn:
                         tree_edges.add(eidx)
                         comp_verts.append(nb)
                         q.append(nb)
+            assert len(comp_verts) % 2 == 0
             visited_he = set()
             faces = []
             for u in comp_verts:
@@ -761,14 +775,14 @@ class PlanarFisherKasteleyn:
                         p = pos_in_adj[cnb][ce]
                         nxt_nb, nxt_e = adj[cnb][(p - 1) % len(adj[cnb])]
                         cu, ce, cnb = cnb, nxt_e, nxt_nb
-                    area = sum(self.f_coords[a][0] * self.f_coords[b][1] - self.f_coords[b][0] * self.f_coords[a][1]
-                               for a, b, _ in cyc)
-                    faces.append((area, cyc))
-            outer_idx = min(range(len(faces)), key=lambda i: faces[i][0])
+                    faces.append(cyc)
+            # Euler characteristic check for planar component: V - E + F == 2
+            assert len(comp_verts) - len(comp_edges) + len(faces) == 2
+            root_idx = 0
             for eidx in tree_edges:
                 orient[eidx] = 1
             edge_faces = {}
-            for fid, (_, cyc) in enumerate(faces):
+            for fid, cyc in enumerate(faces):
                 for _, _, eidx in cyc:
                     edge_faces.setdefault(eidx, []).append(fid)
             dual_adj = [[] for _ in range(len(faces))]
@@ -778,8 +792,8 @@ class PlanarFisherKasteleyn:
                     dual_adj[f1].append((f2, eidx)); dual_adj[f2].append((f1, eidx))
             parent = [-1] * len(faces)
             parent_edge = [-1] * len(faces)
-            order = [outer_idx]
-            parent[outer_idx] = outer_idx
+            order = [root_idx]
+            parent[root_idx] = root_idx
             for fid in order:
                 for nf, eidx in dual_adj[fid]:
                     if parent[nf] == -1:
@@ -789,7 +803,7 @@ class PlanarFisherKasteleyn:
                 pe = parent_edge[fid]
                 cw_count = 0
                 pe_dir = None
-                for a, b, eidx in faces[fid][1]:
+                for a, b, eidx in faces[fid]:
                     eu, ev, _, _ = self.f_edges[eidx]
                     if eidx == pe:
                         pe_dir = 1 if (eu == b and ev == a) else -1
@@ -798,6 +812,15 @@ class PlanarFisherKasteleyn:
                                 (orient[eidx] == -1 and eu == a and ev == b)):
                             cw_count += 1
                 orient[pe] = pe_dir if (cw_count % 2 == 0) else -pe_dir
+            # Self-check: ALL faces (including root face, since |V| is even) have odd CW count!
+            for cyc in faces:
+                cw = 0
+                for a, b, eidx in cyc:
+                    eu, ev, _, _ = self.f_edges[eidx]
+                    if ((orient[eidx] == 1 and eu == b and ev == a) or
+                            (orient[eidx] == -1 and eu == a and ev == b)):
+                        cw += 1
+                assert cw % 2 == 1
             cid += 1
         return orient
 
@@ -982,9 +1005,34 @@ def main():
             assert xi_q == Fraction(81, 64)
         elif k == 10:
             assert xi_q == Fraction(289, 256)
-    # Exact Q(sqrt(2)) check for k = 5: t = sqrt(2)/8, xi = (1 + sqrt(2)/4)^2 = 9/8 + sqrt(2)/2
-    # Dual witness norm^2 = 2/(1 - sqrt(2)/8) = 16/(8 - sqrt(2)) = 16(8 + sqrt(2))/62 = (64 + 8*sqrt(2))/31 < 8/3:
-    # Check 64 + 8*sqrt(2) < 248/3 <=> 192 + 24*sqrt(2) < 248 <=> 24*sqrt(2) < 56 <=> 1152 < 3136 (exact!)
+    # Exact Q(sqrt(2)) check for k = 5: represent a + b*sqrt(2) as (Fraction(a), Fraction(b))
+    def q2_add(x, y): return (x[0] + y[0], x[1] + y[1])
+    def q2_sub(x, y): return (x[0] - y[0], x[1] - y[1])
+    def q2_mul(x, y): return (x[0] * y[0] + 2 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+    def q2_inv(x):
+        den = x[0] * x[0] - 2 * x[1] * x[1]
+        return (x[0] / den, -x[1] / den)
+    t5 = (Fraction(0), Fraction(1, 8))          # 2^{-5/2} = sqrt(2)/8
+    one_q2 = (Fraction(1), Fraction(0))
+    # Primal vector check for |psi_5> = |+^5> - 2*t5 |0^5>:
+    psi5 = [((-t5[0], -t5[1]) if x == 0 else t5) for x in range(32)]
+    primal5 = [q2_sub(t5, (2 * t5[0], 2 * t5[1]) if x == 0 else (Fraction(0), Fraction(0))) for x in range(32)]
+    assert psi5 == primal5
+    # Dual witness |omega_5> = (|+^5> - |0^5>)/(1 - t5):
+    inv_1mt5 = q2_inv(q2_sub(one_q2, t5))
+    omega5 = [q2_mul(q2_sub(t5, one_q2 if x == 0 else (Fraction(0), Fraction(0))), inv_1mt5) for x in range(32)]
+    dual_ip5 = (Fraction(0), Fraction(0))
+    omega5_nsq = (Fraction(0), Fraction(0))
+    for a, b in zip(omega5, psi5):
+        dual_ip5 = q2_add(dual_ip5, q2_mul(a, b))
+        omega5_nsq = q2_add(omega5_nsq, q2_mul(a, a))
+    # Verify <omega_5|psi_5> == 1 + 2*t5, <omega_5|psi_5>^2 == (1 + 2*t5)^2, and ||omega_5||^2 == 2/(1 - t5) < 8/3:
+    one_p_2t5 = q2_add(one_q2, (Fraction(0), Fraction(1, 4)))
+    assert dual_ip5 == one_p_2t5
+    assert q2_mul(dual_ip5, dual_ip5) == q2_mul(one_p_2t5, one_p_2t5)
+    assert omega5_nsq == q2_mul((Fraction(2), Fraction(0)), inv_1mt5)
+    assert omega5_nsq == (Fraction(64, 31), Fraction(8, 31))
+    # Exact check: 64/31 + (8/31)*sqrt(2) < 8/3 <=> 24*sqrt(2) < 56 <=> 1152 < 3136:
     assert 24 * 24 * 2 < (248 - 192) ** 2
     # Floating-point vector-level sanity checks for k in {4, 5, 6, 8}
     for k in (4, 5, 6, 8):
@@ -1297,7 +1345,7 @@ def main():
         prob_fk = (abs(amp_fk * gph) ** 2) / (1 << gates)
         assert abs(prob_fk - float(exact_p)) < 1e-12
 
-    # 4d. Degree-4 non-Clifford complex-coupling 3x3 planar grid + scale-invariance regression test
+    # 4d. Degree-4 non-Clifford complex-coupling 3x3 planar grid: 5 uniform scales + 3 sheared affine embeddings
     edges33 = [(3 * r + c, 3 * r + c + 1) for r in range(3) for c in range(2)] + \
               [(3 * r + c, 3 * (r + 1) + c) for r in range(2) for c in range(3)]
     K33 = [complex(0.17 + 0.03 * i, 0.41 + 0.05 * i) for i in range(len(edges33))]
@@ -1314,9 +1362,18 @@ def main():
             z_bf += prod_s * cmath.exp(en)
         bf_vals[frozenset(S_test)] = z_bf
 
+    embeddings33 = [
+        ("scale=1.0", [(float(c), float(r)) for r in range(3) for c in range(3)]),
+        ("scale=0.1", [(0.1 * c, 0.1 * r) for r in range(3) for c in range(3)]),
+        ("scale=0.05", [(0.05 * c, 0.05 * r) for r in range(3) for c in range(3)]),
+        ("scale=0.01", [(0.01 * c, 0.01 * r) for r in range(3) for c in range(3)]),
+        ("scale=0.001", [(0.001 * c, 0.001 * r) for r in range(3) for c in range(3)]),
+        ("shear(c+r,0.01r)", [(float(c + r), 0.01 * r) for r in range(3) for c in range(3)]),
+        ("shear(c+2r,0.1r)", [(float(c + 2 * r), 0.1 * r) for r in range(3) for c in range(3)]),
+        ("shear(c+0.5r,0.01r)", [(c + 0.5 * r, 0.01 * r) for r in range(3) for c in range(3)]),
+    ]
     max_fk_err = 0.0
-    for scale in (1.0, 0.1, 0.05, 0.01, 0.001):
-        coords33_s = [(scale * float(c), scale * float(r)) for r in range(3) for c in range(3)]
+    for _, coords33_s in embeddings33:
         fk33 = PlanarFisherKasteleyn(coords33_s, edges33)
         for S_test in S_tests:
             z_pf = fk33.eval_Z_S(K33, S_test)
@@ -1327,7 +1384,7 @@ def main():
     print(f"  * Exact Fraction primal/dual + {total_grov}/549 exact integer dual checks for |G_2>: xi(|G_2>) = 25/18 PASS")
     print(f"  * Period-3 |R>: xi(|R>) = {xi_R:.8f} = (cos(pi/24)/cos(pi/8))^2 < xi(|T>) = {xi_T:.8f}")
     print("  * 12-pulse (f=10) gadgets: exact Z[omega] (3549/4096, 3/4096) & float `Alg R-Clif`/`Alg FK-Join` PASS (< 1e-12)")
-    print(f"  * Degree-4 3x3 non-Clifford grid across 5 coordinate scales (1.0..0.001): max scale-protected err = {max_fk_err:.2e}")
+    print(f"  * Degree-4 3x3 non-Clifford grid across 8 scaled/sheared embeddings: max scale-protected err = {max_fk_err:.2e}")
 
     elapsed = time.perf_counter() - t0
     print("\n" + "=" * 100)

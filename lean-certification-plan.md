@@ -11,8 +11,8 @@ This document defines the prospective formalization target for *Exact Stabilizer
    - Formalize the convex duality inequality $\xi(\psi) \ge |\langle \omega | \psi \rangle|^2 / F_0(\omega)$ for any nonzero vector $\omega \neq 0$ (so $F_0(\omega) > 0$).
    - Formalize both the $2$-term primal decomposition $|\psi_k\rangle = |+^k\rangle - 2^{1-k/2}|0^k\rangle$ and dual feasibility $F_0(\omega_k) = 1$ for $|\omega_k\rangle = (|+^k\rangle - |0^k\rangle)/(1 - 2^{-k/2})$ across all $k \ge 4$ via Lemma 1.
 3. **Theorem 2 (Mixed-family multiplicativity via stabilizer-aligned dual witnesses):**
-   - Formalize or pin the exact import of Bravyi et al. (2019, Section 6, Lemma 11, Corollary 4, and Theorem 5) establishing alignment for $\|\omega\|^2 \le 4$ ($F_0(\hat{\omega}) \ge 1/4$) and $F_0(\bigotimes_i \hat{\omega}_i) = \prod_i F_0(\hat{\omega}_i)$.
-   - Also formalize the self-contained $j \in \{1, 2\} \cap [1, m]$ $3$-design proof for $\|\omega\|^2 \le 2\sqrt{2}$ directly over $\mathrm{Stab}_1$ ($6$ rays) and $\mathrm{Stab}_2$ ($60$ rays).
+   - Formalize or pin the exact import of Bravyi et al. (2019, Section 6, Lemma 11, Corollary 4, and Theorem 5) establishing alignment for any vector satisfying $F_0(\omega) = 1$ and $\|\omega\|^2 \le 4$ (equivalently $F_0(\hat{\omega}) \ge 1/4$) and $F_0(\bigotimes_i \hat{\omega}_i) = \prod_i F_0(\hat{\omega}_i)$.
+   - Also formalize the self-contained $j \in \{1, 2\} \cap [1, m]$ $3$-design proof for $F_0(\omega) = 1$ and $\|\omega\|^2 \le 2\sqrt{2}$ directly over $\mathrm{Stab}_1$ ($6$ rays) and $\mathrm{Stab}_2$ ($60$ rays).
    - Verify $\|\omega\|^2 \le 8/3 < 2\sqrt{2} < 4$ for all five resource families.
 4. **Theorem 3 (Pure-real $8$-term $\mathrm{CCZ}$ expansion, overlapping stars, and rank-sensitive slicing):**
    - Prove the pointwise $8$-term identity on $\mathbb{F}_2^3$ (attributed to Bravyi et al. 2019, eqs. 107–108), uniqueness of the $8$ pure-real maximizers over all $512$ diagonal $\mathbb{Z}_4$ states, $2$-shared-wire Clifford + stabilizer-ancilla invariance, and exact $\xi(|\Psi_k\rangle) = 2$ for all $k \ge 2$ via $\operatorname{rank}_{\mathbb{F}_2}(M_0) + \operatorname{rank}_{\mathbb{F}_2}(M_0 + B) \ge 2k$.
@@ -20,7 +20,7 @@ This document defines the prospective formalization target for *Exact Stabilizer
 5. **Theorem 4 (Exact $\xi(|G_2\rangle) = 25/18$, period-$3$ equatorial extent, and planar Fisher–Kasteleyn $S$-join conversion):**
    - Formalize the derivation of $|G_2\rangle$, $F_0(|G_2\rangle) = 121/128$, the $8$-term primal decomposition, and dual feasibility $F_0(w) = 1$, proving $\xi(|G_2\rangle) = 25/18$.
    - Formalize the exact algebraic identity $|\alpha|+|\beta| = (\sqrt{2}+\sqrt{3}-1)/2 = \cos(\pi/24)/\cos(\pi/8)$ and dual witness $\omega_R$ ($\xi(|R\rangle^{\otimes f}) < \xi(|T\rangle)^f$ for $f \ge 1$).
-   - Formalize the exact real-field ($h_v \in \mathbb{R}$) spin-variable Ising $S$-join identity, componentwise-even correlation vanishing, forest $S$-join existence, exact unrestricted and connected even-subset coefficient masses $M_{\mathrm{FK}}(G,b)$ and $M_{\mathrm{even}}(G,b)$, separating the combinatorial planar Kasteleyn–Fisher dimer-gadget correspondence and reference-Pfaffian sign normalization ($\mathrm{Pf}(A(0)) = \pm 1$).
+   - Formalize the exact real-field ($h_v \in \mathbb{R}$) spin-variable Ising $S$-join identity, vanishing of $Z_S(G, K)$ whenever any connected component has odd intersection with $S$, forest $S$-join existence, exact unrestricted and parity-admissible even-subset coefficient masses $M_{\mathrm{FK}}(G,b)$ and $M_{\mathrm{even}}(G,b)$, separating the combinatorial planar Kasteleyn–Fisher dimer-gadget correspondence and reference-Pfaffian sign normalization ($\mathrm{Pf}(A(0)) = \pm 1$).
 
 ## 2. First Falsifier & Stop Conditions
 

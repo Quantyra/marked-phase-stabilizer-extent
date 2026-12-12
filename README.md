@@ -24,12 +24,18 @@ Requires Python 3.10+ (standard library only, zero external packages; runtime is
 python -B -W error verify.py
 ```
 
-`verify.py` separates checks explicitly into (1) exact integer / `Fraction` / $\mathbb{Z}[\omega]$ algebraic checks, (2) double-precision floating-point cross-checks (including a 5-scale coordinate-rescaling regression test for `PlanarFisherKasteleyn`), and (3) one seeded empirical Monte Carlo benchmark (RNG seed `20261212`).
+`verify.py` separates checks explicitly into (1) exact integer / `Fraction` / $\mathbb{Q}(\sqrt{2})$ / $\mathbb{Z}[\omega]$ algebraic checks, (2) double-precision floating-point cross-checks (including an 8-embedding uniform-scale and affine-shear regression test for our purely combinatorial rotation-system `PlanarFisherKasteleyn`), and (3) one seeded empirical Monte Carlo benchmark (RNG seed `20261212`).
 
-To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0 (`SOURCE_DATE_EPOCH=1796688000`; SHA-256 `BE2302CBCFD424F9CAB6B29B442B902151D117D68F8971B6DF5CDDF934523DDE`):
+To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0 using its default TeXLive 2022.0 bundle (`SOURCE_DATE_EPOCH=1796688000`; SHA-256 `FB88D4FC8B9E9DC3747D7CD0C176CE8FED5D0B1442C576C9DC317C6F400F973B`, reproducible bit-for-bit on the same TeX bundle):
 
 ```bash
 SOURCE_DATE_EPOCH=1796688000 tectonic manuscript.tex
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:SOURCE_DATE_EPOCH="1796688000"; tectonic manuscript.tex
 ```
 
 ## License
