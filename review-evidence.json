@@ -1,0 +1,91 @@
+{
+  "paper_slug": "marked-phase-stabilizer-extent",
+  "paper_id": "P025",
+  "story_id": "S037",
+  "version": "0.9.0-draft",
+  "recorded_utc": "2026-12-12T20:47:40.446574+00:00",
+  "method": "Separate provider-native AI reviews on the exact final mathematical snapshot: AGY Gemini 4 Neon XHigh (execution, reproducibility, and packaging hygiene with live `python -u -B -W error verify.py` and isolated deterministic Tectonic rebuild), Anthropic Claude Fable 5.2 (line-by-line proofs and quantifiers), and Grok 4.7 (adversarial scope and web-verified primary literature), following initial Codex `gpt-6.3-astra` Round-04 GO. Agent review is not human peer review, Lean certification, or global novelty certification.",
+  "reviewed_mathematical_snapshot_commit": "7f2ecaf72be30d6ee498889b2f76fe6bc9788599",
+  "reviewed_source_files_sha256": {
+    ".gitattributes": "3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6",
+    ".gitignore": "b2c0e0e54979e75cc2929ab14d3cd72c06cdd84c0f781455889a54f0fa8ac9c6",
+    ".zenodo.json": "e65bbab430d62577d9fa80b8e9949ce090e027df8605265e8de59336d0b628f4",
+    "CITATION.cff": "1ff6db305cedf70b3f8bccb1085d48fde33096f431913a0c0f949d00132506a8",
+    "LICENSE": "02ebe535bd31a7e7010e24893e0de8e962a0949e190f8e2c16706116288629cc",
+    "README.md": "9f53721cd7738678b85fc05d2d8330da776c0c0175a2174e650364614352f295",
+    "lean-certification-plan.md": "1f1166d0167f36da7f6a9caccf81d7c224d58d342da238559b22dc3dd53a32b4",
+    "manuscript.pdf": "d3c958b4bbc0dfb79d0a6f6386579b5b6709b7313dda71a8e6934f4338e67133",
+    "manuscript.tex": "b5a07e151da7a492e9bcfb57d9158e5c17cda0d89d364b611109303b67dfa2c9",
+    "verify.py": "d118ae8005a6b441139a03a7cab83e9cc1fb17c137145a833fdd5304cac204d5"
+  },
+  "root_commit_binding": "Every reviewed mathematical, verification, PDF, and metadata file matches exact committed Git blob bytes at `reviewed_mathematical_snapshot_commit` and remains byte-for-byte unchanged after appending review evidence.",
+  "initial_draft_review_astra63": {
+    "model": "gpt-6.3-astra (Codex CLI)",
+    "final_round": "round-04",
+    "verdict": "GO",
+    "astra_go_commit": "c6308b78f8455079d86eb5f27be840d28593aaec",
+    "archived_report_sha256": {
+      "astra63-draft-review.md": "26c98774ec44291f8d63aa24e78b659890e3f62bf81bfc7d7617d6439a25a743",
+      "astra63-round-02.md": "4666f0a57eaa91243e136534cd1af32b073ce68fe2807516fb51a97fe69f5106",
+      "astra63-round-03.md": "17b8b7de8bab4411f36e87d1279a3fa7f2a9aafd376bca99318b90cb1ea6879e",
+      "astra63-round-04.md": "99eedfe272d226ea1ed43ab9f6aa2e7dcdd84f4b3a2f298aa40581300187d5d8"
+    }
+  },
+  "reports": [
+    {
+      "role": "agy",
+      "round": "round-02",
+      "verdict": "GO",
+      "report": "reviews/agy-round-02.md",
+      "source_candidate_commit": "7f2ecaf72be30d6ee498889b2f76fe6bc9788599",
+      "matches_final_mathematical_snapshot": true,
+      "configured_model": "gemini-4-neon-xhigh",
+      "native_reported_model_usage_keys": [],
+      "original_report_sha256": "e6f0f712a6cd8b3bef491372bb80e83d33dc59aa83a97ea9cc90239f856ebbcf",
+      "public_report_sha256": "e3b4696053d563e7caf395d879aa7127d732e7766862a238716e650536f05deb",
+      "prompt_sha256": "7cfd21af02a2071fd511da682e159dc702f338a23bf19e7ba9dbfcf0d7c487ac",
+      "exit_code": 0,
+      "start_utc": "2026-12-12T20:10:42Z",
+      "end_utc": "2026-12-12T20:15:40Z"
+    },
+    {
+      "role": "fable",
+      "round": "round-02",
+      "verdict": "GO-WITH-NOTES",
+      "report": "reviews/fable-round-02.md",
+      "source_candidate_commit": "7f2ecaf72be30d6ee498889b2f76fe6bc9788599",
+      "matches_final_mathematical_snapshot": true,
+      "configured_model": "claude-fable-5-2 (alias: fable, effort=high)",
+      "native_reported_model_usage_keys": [
+        "claude-fable-5-2"
+      ],
+      "original_report_sha256": "b6002f0b392fa03eb4e28f0920e4c94116b69d21a571a557f2f2bb5cce43cec1",
+      "public_report_sha256": "431d66992fb9ddf7a1d9d0a2d053a711ccb72b8dc5c73806c856bd3fc45c1bef",
+      "prompt_sha256": "f7ef92729ca771b69876b53371657b1c33cd2a9fe7e755f8db42c9b28b838cba",
+      "exit_code": 0,
+      "start_utc": "2026-12-12T20:10:46.8714492Z",
+      "end_utc": "2026-12-12T20:15:47.6378668Z"
+    },
+    {
+      "role": "grok",
+      "round": "round-02",
+      "verdict": "GO-WITH-NOTES",
+      "report": "reviews/grok-round-02.md",
+      "source_candidate_commit": "7f2ecaf72be30d6ee498889b2f76fe6bc9788599",
+      "matches_final_mathematical_snapshot": true,
+      "configured_model": "grok-4.7 (effort=medium)",
+      "native_reported_model_usage_keys": [
+        "grok-4.7-build"
+      ],
+      "original_report_sha256": "e7ea64aa1f37579621188d3a0198814806da16145028c8af34c9ec95727cd4b8",
+      "public_report_sha256": "542493b7cca233ad9580b59a579e342253dbbc326f237a38f5c6b41db1ad4885",
+      "prompt_sha256": "5e0078b17dfb640936e8d9fde239ff4e4c9c654831a2f276313ef38c9ac0e68e",
+      "exit_code": 0,
+      "start_utc": "2026-12-12T20:10:48.5700720Z",
+      "end_utc": "2026-12-12T20:17:15.0862908Z"
+    }
+  ],
+  "ordinary_BPP_vs_BQP": "STRICTLY_OPEN",
+  "formal_status": "Informal AI-assisted mathematical preprint with executable pure-Python checks; no Lean formalization or external human peer review.",
+  "clock": "Manuscript SOURCE_DATE_EPOCH=1797033600 corresponds to 2026-12-12T00:00:00Z."
+}
