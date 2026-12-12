@@ -37,7 +37,7 @@
 \vspace{-0.45\baselineskip}
 
 \begin{abstract}
-We determine the exact stabilizer extent $\xi$ and mixed-tensor-product multiplicativity for several structured families of non-Clifford quantum states arising in circuit compilation, Grover search, and planar phase-polynomial reductions, contrasting them with the known failure of general multiplicativity. First, for every $k\ge 4$, the $k$-qubit single-marked multi-controlled phase state $\ket{\psi_k}=\mathrm{C}^{k-1}Z\ket{+^k}$ (equivalently $\ket{+^k}-2^{1-k/2}\ket{0^k}$ up to $X^{\otimes k}$) has exact stabilizer extent $\xi(\ket{\psi_k})=(1+2^{1-k/2})^2$---yielding $\xi(\ket{\mathrm{CCCZ}})=9/4$, $\xi(\ket{\mathrm{C}^4 Z})=(1+2^{-3/2})^2$, and $\xi(\ket{\mathrm{C}^5 Z})=25/16$, strictly decreasing toward $1$ as $k\to\infty$, in contrast to the three-qubit case $\xi(\ket{\mathrm{CCZ}})=16/9$ of Bravyi et~al.---proved via a matching two-term primal decomposition and a dual witness $\ket{\omega_k}=(\ket{+^k}-\ket{0^k})/(1-2^{-k/2})$ certified analytically across all $\Z_4$-quadratic Gauss-sum regimes (and exhaustively over all $16{,}933$ normalized $\Z_4$-quadratic phase patterns at $k=4$). Second, we isolate a general norm-based stabilizer-alignment criterion: any vector $\ket{\omega}$ with $F_0(\omega):=\max_{\phi\in\Stab}|\braket{\phi}{\omega}|^2=1$ and $\|\omega\|^2\le 2\sqrt{2}$ is automatically stabilizer-aligned (using the exact complex projective $3$-design ratio $\E[p^3]/\E[p^2]=3/(2^j+2)\ge 2^{-j/2}$ for $j\in\{1,2\}$ and the norm ceiling for $j\ge 3$); applying Theorem~5 of Bravyi et~al.\ proves exact multiplicativity across arbitrary mixed tensor products drawn from all five resource families treated here. Third, we give an explicit eight-term pure-real $\F$-quadratic identity attaining $\xi(\ket{\mathrm{CCZ}})=16/9$ with zero complex phases, prove exact submultiplicative compression for overlapping $\mathrm{CCZ}$ stars---$\xi=16/9$ for all $2$-shared-wire stars and exact $\xi(\ket{\Psi_k})=2$ for every $1$-shared-wire $k$-$\mathrm{CCZ}$ fan-out star ($k\ge 2$) via a rank-subadditivity bound over symmetric binary matrices $M_0=Q+\operatorname{diag}(L\bmod 2)$---and combine both into a slice-plus-$\mathrm{CCZ}$ estimator verified on a connected $60$-variable, $54$-$\mathrm{CCZ}$ non-planar circuit. Fourth, we prove that the literal two-step three-qubit Grover output state $\ket{G_2}$ has exact stabilizer extent $\xi(\ket{G_2})=25/18$ (strictly below the gate-product extent $(16/9)^4\approx 9.99$, verified over all $549$ normalized $\Z_4$-quadratic phase patterns), and compare the exact equatorial extent $\xi(\ket{R}^{\otimes f})=(\cos(\pi/24)/\cos(\pi/8))^{2f}=((\sqrt{2}+\sqrt{3}-1)/2)^{2f}$ of the period-$3$ gate $R=\operatorname{diag}(1,e^{2\pi i/3})$ against a zero-sign-ambiguity planar Fisher--Kasteleyn $S$-join Pfaffian solver, exhibiting a complementary exponential barrier on all-vertex planar subcubic period-$3$ instances. All finite algebraic identities, exhaustive $\Z_4$ dual tables, exact rational $3$-design checks for $\Stab_1$ and $\Stab_2$, and live circuit benchmarks are verified in a self-contained standard-library Python script. This is an informal AI-assisted mathematical preprint with executable checks, not Lean formalization or human peer review; ordinary $\mathrm{BPP}$ versus $\mathrm{BQP}$ remains open.
+We determine the exact stabilizer extent $\xi$ and mixed-tensor-product multiplicativity for several structured families of non-Clifford quantum states arising in circuit compilation, Grover search, and planar phase-polynomial reductions, contrasting them with the known general failure of extent multiplicativity. First, for every $k\ge 4$, the shifted $k$-qubit single-marked multi-controlled phase state $\ket{\psi_k}:=X^{\otimes k}\mathrm{C}^{k-1}Z\ket{+^k}=\ket{+^k}-2^{1-k/2}\ket{0^k}$ (Clifford-equivalent to $\mathrm{C}^{k-1}Z\ket{+^k}$) has exact stabilizer extent $\xi(\ket{\psi_k})=(1+2^{1-k/2})^2$---yielding $\xi(\ket{\mathrm{CCCZ}})=9/4$, $\xi(\ket{\mathrm{C}^4 Z})=(1+2^{-3/2})^2$, and $\xi(\ket{\mathrm{C}^5 Z})=25/16$, strictly decreasing toward $1$ as $k\to\infty$, in contrast to the three-qubit case $\xi(\ket{\mathrm{CCZ}})=16/9$ of Bravyi et~al.---proved via a matching two-term primal decomposition and a dual witness $\ket{\omega_k}=(\ket{+^k}-\ket{0^k})/(1-2^{-k/2})$ certified analytically across all $\Z_4$-quadratic Gauss-sum regimes (and exhaustively in exact integer arithmetic over all $16{,}933$ normalized $\Z_4$-quadratic phase patterns at $k=4$). Second, applying the stabilizer-alignment criterion of Bravyi et~al.\ (2019, Lemma~11, Corollary~4, and Theorem~5)---for which we also record an elementary self-contained proof at the threshold $\|\omega\|^2\le 2\sqrt{2}$ using only the $j\in\{1,2\}$ projective stabilizer $3$-design ratio $\E[p^3]/\E[p^2]=3/(2^j+2)$---to our explicit optimal dual witnesses proves exact multiplicativity of $\xi$ across arbitrary mixed tensor products drawn from all five resource families treated here. Third, using the explicit pure-real $\F$-quadratic polynomial expansion of Bravyi et~al.'s eight-term $\mathrm{CCZ}$ orbit decomposition (and verifying in exact integer arithmetic that these eight states are the unique global fidelity maximizers among all $512$ diagonal $\Z_4$ states), we prove exact submultiplicative compression for overlapping $\mathrm{CCZ}$ stars---$\xi=16/9$ for all $2$-shared-wire stars and exact $\xi(\ket{\Psi_k})=2$ for every $1$-shared-wire $k$-$\mathrm{CCZ}$ fan-out star ($k\ge 2$) via a rank-subadditivity bound over symmetric binary matrices $M_0=Q+\operatorname{diag}(L\bmod 2)$---and combine slicing with $\mathrm{CCZ}$ decomposition into a rank-sensitive importance-sampling estimator for stabilizer overlaps $\braket{\chi}{P_3}$, demonstrated empirically on a connected $60$-variable, $54$-cubic-term scaled exponential-sum benchmark. Fourth, we prove that the shifted two-step three-qubit Grover output state $\ket{G_2}$ has exact stabilizer extent $\xi(\ket{G_2})=25/18$ (strictly exceeding $1/F_0(\ket{G_2})=128/121$ while remaining far below the gate-product extent $(16/9)^4\approx 9.99$, checked in exact integer arithmetic over all $549$ patterns), and compare the exact equatorial extent $\xi(\ket{R}^{\otimes f})=(\cos(\pi/24)/\cos(\pi/8))^{2f}=((\sqrt{2}+\sqrt{3}-1)/2)^{2f}$ of $R=\operatorname{diag}(1,e^{2\pi i/3})$ against a planar Ising $S$-join Fisher--Kasteleyn Pfaffian reduction, computing both the exact connected even-subset coefficient mass and product-resource extent growth. Executable exact-arithmetic checks, floating-point cross-checks, and the seeded empirical benchmark are bundled in a self-contained standard-library Python script. This is an informal AI-assisted mathematical preprint with executable checks, not Lean formalization or human peer review; ordinary $\mathrm{BPP}$ versus $\mathrm{BQP}$ remains open.
 \end{abstract}
 
 \section{Introduction and Preliminaries}
@@ -46,17 +46,17 @@ For an $n$-qubit pure quantum state $\ket{\psi}\in(\C^2)^{\otimes n}$, the \emph
 \begin{equation}\label{eq:extent-def}
 \xi(\ket{\psi}) := \min\left\{\left(\sum_j |c_j|\right)^2 \;:\; \ket{\psi} = \sum_j c_j \ket{\phi_j},\; \ket{\phi_j}\in\Stab_n\right\},
 \end{equation}
-where $\Stab_n$ denotes the finite set of normalized $n$-qubit stabilizer states. By convex duality~\cite{bbccgh19}, $\xi(\ket{\psi})$ admits the exact dual characterization
+where $\Stab_n$ denotes a finite set containing one fixed unit-vector representative from each $n$-qubit stabilizer ray. By convex duality~\cite{bbccgh19}, $\xi(\ket{\psi})$ admits the exact dual characterization
 \begin{equation}\label{eq:dual-def}
 \xi(\ket{\psi}) = \max\left\{|\braket{\omega}{\psi}|^2 \;:\; \ket{\omega}\in(\C^2)^{\otimes n},\; F_0(\omega)\le 1\right\},
 \qquad
 F_0(\omega) := \max_{\ket{\phi}\in\Stab_n} |\braket{\phi}{\omega}|^2.
 \end{equation}
-When $\ket{\psi}$ is normalized, taking $\ket{\omega}=\ket{\psi}/\sqrt{F_0(\psi)}$ recovers the stabilizer-fidelity lower bound $\xi(\ket{\psi})\ge 1/F_0(\psi)$, which is tight for single-orbit magic states such as $\ket{T}=(\ket{0}+e^{i\pi/4}\ket{1})/\sqrt{2}$ (with $\xi(\ket{T})=\sec^2(\pi/8)=4-2\sqrt{2}$) and $\ket{\mathrm{CCZ}}=\mathrm{CCZ}\ket{+++}$ (with $\xi(\ket{\mathrm{CCZ}})=16/9$, established in~\cite{bbccgh19}), but is generally strict---as occurs below for both $\ket{\psi_k}$ ($k\ge 4$) and the two-step Grover state $\ket{G_2}$.
+When $\ket{\psi}$ is normalized, taking $\ket{\omega}=\ket{\psi}/\sqrt{F_0(\psi)}$ recovers the stabilizer-fidelity lower bound $\xi(\ket{\psi})\ge 1/F_0(\psi)$, which is tight for single-orbit magic states such as $\ket{T}=(\ket{0}+e^{i\pi/4}\ket{1})/\sqrt{2}$ (with $\xi(\ket{T})=\sec^2(\pi/8)=4-2\sqrt{2}$) and $\ket{\mathrm{CCZ}}=\mathrm{CCZ}\ket{+++}$ (with $\xi(\ket{\mathrm{CCZ}})=16/9$, established in~\cite{bbccgh19}), but is generally strict---as occurs below for both $\ket{\psi_k}$ ($k\ge 4$) and the two-step Grover state $\ket{G_2}$. Indeed, for $\ket{\psi_k}$ with $t:=2^{-k/2}\le 1/4$, we have $F_0(\psi_k)\ge |\braket{+^k}{\psi_k}|^2=(1-2t^2)^2$ and $(1+2t)(1-2t^2)-1 = 2t(1-t-2t^2) > 0$, whence $1/F_0(\psi_k)\le (1-2t^2)^{-2} < (1+2t)^2 = \xi(\ket{\psi_k})$.
 
-Stabilizer extent is always submultiplicative under tensor products, $\xi(\ket{\psi}\otimes\ket{\varphi})\le \xi(\ket{\psi})\xi(\ket{\varphi})$. Bravyi et~al.~\cite{bbccgh19} proved multiplicativity whenever every tensor factor acts on at most three qubits (Proposition~1) and introduced \emph{stabilizer alignment} (Section~6, Theorem~5) as a sufficient and necessary condition for multiplicativity of the stabilizer fidelity $F_0$ across arbitrary qubit counts. Subsequently, Heimendahl, Montealegre-Mora, Vallentin, and Gross~\cite{hmvg21} proved that stabilizer extent is \emph{not} multiplicative in general for larger qubit counts. Determining explicit multi-qubit families ($k\ge 4$) for which exact closed-form extents and mixed-width multiplicativity nevertheless hold---and identifying structured overlapping gate patterns where extent collapses exponentially below naive gate-by-gate products---therefore remains directly useful for classical stabilizer-decomposition algorithms.
+Stabilizer extent is always submultiplicative under tensor products, $\xi(\ket{\psi}\otimes\ket{\varphi})\le \xi(\ket{\psi})\xi(\ket{\varphi})$, and invariant under Clifford unitaries as well as tensoring a stabilizer ancilla $\ket{\phi_0}\in\Stab_m$ (submultiplicativity gives $\xi(\ket{\psi}\otimes\ket{\phi_0})\le \xi(\ket{\psi})$, while pairing any dual witness $\ket{\omega}$ for $\ket{\psi}$ with $\ket{\phi_0}$ yields $F_0(\omega\otimes\phi_0)=F_0(\omega)$ and thus $\xi(\ket{\psi}\otimes\ket{\phi_0})\ge\xi(\ket{\psi})$). Bravyi et~al.~\cite{bbccgh19} proved multiplicativity of $\xi$ whenever every tensor factor acts on at most three qubits (Proposition~1) and characterized \emph{stabilizer alignment} (Section~6, Theorem~5): a state $\ket{\omega}$ is stabilizer-aligned if and only if $F_0(\ket{\omega}\otimes\ket{\varphi})=F_0(\ket{\omega})F_0(\ket{\varphi})$ holds for \emph{every} pure state $\ket{\varphi}$ (any non-aligned state fails fidelity multiplicativity against an explicit counterpartner, and Lemma~11 / Corollary~4 of~\cite{bbccgh19} further show that every normalized state with $F_0\ge 1/4$ is stabilizer-aligned). Subsequently, Heimendahl, Montealegre-Mora, Vallentin, and Gross~\cite{hmvg21} proved that stabilizer extent is \emph{not} multiplicative in general for larger systems. Determining explicit multi-qubit families ($k\ge 4$) for which exact closed-form extents and mixed-width multiplicativity nevertheless hold---and identifying structured overlapping gate patterns where extent collapses exponentially below naive gate-by-gate products---therefore remains directly useful for classical stabilizer-decomposition algorithms.
 
-Every normalized $n$-qubit stabilizer state $\ket{\phi}\in\Stab_n$ has computational-basis representation~\cite{ddm03,bbccgh19}
+Every stabilizer ray $\ket{\phi}\in\Stab_n$ has computational-basis representation (up to global phase)~\cite{ddm03,bbccgh19}
 \begin{equation}\label{eq:stab-form}
 \ket{\phi} = \frac{1}{\sqrt{|A|}}\sum_{x\in A} i^{q(x)}\ket{x},
 \end{equation}
@@ -92,12 +92,12 @@ If $r=0$, then $Q=0$ and $L_a\in\{0,2\}$ for all $a$, so $i^{q(y)}=(-1)^{\ell\cd
 
 \section{Exact Extent of Single-Marked Multi-Controlled Phase States (\texorpdfstring{$k\ge 4$}{k >= 4})}
 
-For every integer $k\ge 3$, consider the $k$-qubit single-marked multi-controlled phase state $\mathrm{C}^{k-1}Z\ket{+^k}$. Applying the local Clifford $X^{\otimes k}$ (which preserves stabilizer extent) moves the marked basis string from $1^k$ to $0^k$, yielding
+For every integer $k\ge 3$, consider the $k$-qubit single-marked multi-controlled phase state $\mathrm{C}^{k-1}Z\ket{+^k}$. Applying the local Clifford $X^{\otimes k}$ (which preserves stabilizer extent) moves the marked basis string from $1^k$ to $0^k$, yielding the shifted representative
 \begin{equation}\label{eq:psi-k}
 \ket{\psi_k} := X^{\otimes k}\,\mathrm{C}^{k-1}Z\ket{+^k}
 = \ket{+^k} - 2^{1-k/2}\ket{0^k}.
 \end{equation}
-For $k=3$, Bravyi et~al.~\cite{bbccgh19} showed $\xi(\ket{\psi_3})=\xi(\ket{\mathrm{CCZ}})=16/9$, strictly beating the two-term upper bound $(1+2^{-1/2})^2=3/2+\sqrt{2}\approx 2.914$. Our first theorem proves that for \emph{every} $k\ge 4$, the two-term stabilizer decomposition~\eqref{eq:psi-k} is strictly optimal.
+For $k=3$, Bravyi et~al.~\cite{bbccgh19} showed $\xi(\ket{\psi_3})=\xi(\ket{\mathrm{CCZ}})=16/9$, strictly beating the two-term upper bound $(1+2^{-1/2})^2=3/2+\sqrt{2}\approx 2.914$. Our first theorem proves that for \emph{every} $k\ge 4$, the two-term stabilizer decomposition~\eqref{eq:psi-k} is optimal.
 
 \begin{theorem}[Exact stabilizer extent of $\mathrm{C}^{k-1}Z\ket{+^k}$ for all $k\ge 4$]\label{thm:ckz-extent}
 For every integer $k\ge 4$,
@@ -125,59 +125,62 @@ It remains to certify dual feasibility: $|\braket{\phi}{\omega_k}|\le 1$ for eve
 |\braket{\phi}{P}-\braket{\phi}{B}| = |\braket{\phi}{P}| \le \frac{\sqrt{S}}{D} \le \frac{1}{\sqrt{2}} < \frac{3}{4} \le 1-t.
 \]
 
-\emph{Case 2: $0^k\in A$.} Then $A$ is a linear subspace of dimension $j$ ($1\le S=2^j\le D^2$). Removing a global phase so that $q(0^k)=0$, we have $\braket{\phi}{B}=S^{-1/2}$ and $\braket{\phi}{P}=\frac{\sqrt{S}}{D}\mu$, where $\mu:=S^{-1}\sum_{x\in A} i^{q(x)}$ is a normalized $\Z_4$-quadratic Gauss sum on $\F^j$. We must show
+\emph{Case 2: $0^k\in A$.} Then $A$ is a linear subspace of dimension $j$ ($1\le S=2^j\le D^2$). Removing a global phase so that $q(0^k)=0$, we have $\braket{\phi}{B}=S^{-1/2}$ and $\braket{\phi}{P}=\frac{\sqrt{S}}{D}\overline{\mu}$, where $\mu:=S^{-1}\sum_{x\in A} i^{q(x)}$ is a normalized $\Z_4$-quadratic Gauss sum on $\F^j$. Because Lemma~\ref{lem:z4-gauss} is invariant under complex conjugation $\mu\mapsto\overline{\mu}$, we must show
 \begin{equation}\label{eq:dual-ineq}
-\left|\frac{\sqrt{S}}{D}\mu - \frac{1}{\sqrt{S}}\right| \le 1-t.
+\left|\frac{\sqrt{S}}{D}\overline{\mu} - \frac{1}{\sqrt{S}}\right| \le 1-t.
 \end{equation}
 We apply the four regimes of Lemma~\ref{lem:z4-gauss}:
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{$\mu=0$:} Necessarily $j\ge 1$, so $S\ge 2$ and the left-hand side of~\eqref{eq:dual-ineq} is $S^{-1/2}\le 1/\sqrt{2} < 3/4 \le 1-t$.
 \item \emph{$r=0$, $\mu=1$:} The function $x\mapsto x/D - 1/x$ is strictly increasing on $x=\sqrt{S}\in[1,D]$, taking values $-(1-t)$ at $x=1$ and $+(1-t)$ at $x=D$. Thus $|x/D - 1/x|\le 1-t$, with equality at $\ket{\phi}=\ket{B}$ and $\ket{\phi}=\ket{P}$.
-\item \emph{$r=1$, $\mu=(1\pm i)/2$:} Necessarily $j\ge 1$, so $S\in[2,D^2]$. Direct expansion gives
+\item \emph{$r=1$, $\overline{\mu}=(1\mp i)/2$:} Necessarily $j\ge 1$, so $S\in[2,D^2]$. Direct expansion gives
 \[
-\left|\frac{\sqrt{S}}{D}\cdot\frac{1\pm i}{2} - \frac{1}{\sqrt{S}}\right|^2
+\left|\frac{\sqrt{S}}{D}\cdot\frac{1\mp i}{2} - \frac{1}{\sqrt{S}}\right|^2
 = \frac{S}{2D^2} + \frac{1}{S} - \frac{1}{D}.
 \]
 The convex function $g(S):=\frac{S}{2D^2}+\frac{1}{S}-\frac{1}{D}$ on $[2,D^2]$ attains its maximum at its endpoints $S=2$ and $S=D^2$, where both values equal $\frac{1}{2}-t+t^2$. Since $t\le 1/4 < 1/2$, we have $\frac{1}{2}-t+t^2 < 1-2t+t^2=(1-t)^2$.
 \item \emph{$r\ge 2$, $|\mu|\le 1/2$:} Necessarily $j\ge 2$, so $x=\sqrt{S}\in[2,D]$. By the triangle inequality and convexity of $x\mapsto \frac{x}{2D}+\frac{1}{x}$ on $[2,D]$ (which takes the same value $\frac{1}{2}+t$ at both endpoints $x=2$ and $x=D$),
 \[
-\left|\frac{\sqrt{S}}{D}\mu - \frac{1}{\sqrt{S}}\right| \le \frac{\sqrt{S}}{2D} + \frac{1}{\sqrt{S}} \le \frac{1}{2}+t \le 1-t,
+\left|\frac{\sqrt{S}}{D}\overline{\mu} - \frac{1}{\sqrt{S}}\right| \le \frac{\sqrt{S}}{2D} + \frac{1}{\sqrt{S}} \le \frac{1}{2}+t \le 1-t,
 \]
 where the final inequality $\frac{1}{2}+t\le 1-t$ holds precisely because $t=2^{-k/2}\le 1/4$ (i.e., $k\ge 4$).
 \end{itemize}
 Hence $F_0(\omega_k)=1$, certifying $\xi(\ket{\psi_k})\ge |\braket{\omega_k}{\psi_k}|^2=(1+2t)^2$ and completing the proof.
 \end{proof}
 
-\begin{remark}[Exhaustive $k=4$ integer check and $k=3$ boundary]
-For $k=4$ ($D=4$, $1-t=3/4$), writing $u+iv=\sum_{x\in\F^j} i^{q(x)}\in\Z[i]$, inequality~\eqref{eq:dual-ineq} becomes the exact integer bound $(u-4)^2+v^2\le 9\cdot 2^j$. In \texttt{verify.py}, all $1+4+32+512+16{,}384=16{,}933$ normalized $\Z_4$-quadratic patterns ($0\le j\le 4$) satisfy this bound with equality attained at $j=0,4$. Note also why the proof pinpoints $k=4$ sharply: the final inequality $\frac{1}{2}+t\le 1-t$ fails at $k=3$ ($t=2^{-3/2}>1/4$), where an $8$-term $\F$-quadratic decomposition drops the extent to $16/9$.
+\begin{remark}[Exhaustive $k=4$ exact integer check and $k=3$ boundary]
+For $k=4$ ($D=4$, $1-t=3/4$), writing $u+iv=\sum_{x\in\F^j} i^{q(x)}\in\Z[i]$, inequality~\eqref{eq:dual-ineq} becomes the exact integer bound $(u-4)^2+v^2\le 9\cdot 2^j$. In \texttt{verify.py}, all $1+4+32+512+16{,}384=16{,}933$ normalized $\Z_4$-quadratic patterns ($0\le j\le 4$) are checked in exact integer arithmetic for both Lemma~\ref{lem:z4-gauss} (computing $r=\rk_{\F}(M)$ explicitly for every pattern) and $(u-4)^2+v^2\le 9\cdot 2^j$, with equality attained at dimensions $j=0$ ($1$ pattern), $j=2$ ($1$ pattern), and $j=4$ ($36$ patterns). Note also why the proof pinpoints $k=4$ sharply: the final inequality $\frac{1}{2}+t\le 1-t$ fails at $k=3$ ($t=2^{-3/2}>1/4$), where the $8$-term $\F$-quadratic decomposition drops the extent to $16/9$.
 \end{remark}
 
-\section{Norm-Based Stabilizer Alignment and Mixed-Width Multiplicativity}
+\section{Stabilizer Alignment of Optimal Dual Witnesses and Mixed-Width Multiplicativity}
 
 Although stabilizer extent is non-multiplicative for general states~\cite{hmvg21}, Bravyi et~al.~\cite{bbccgh19} (Section~6, Theorem~5) showed that stabilizer fidelity $F_0$ is multiplicative across arbitrary tensor products of \emph{stabilizer-aligned} states. Recall that for any nonzero vector $\ket{\omega}\in(\C^2)^{\otimes m}$ and $0\le j\le m$, one defines
 \begin{equation}\label{eq:Fj-def}
 F_j(\omega) := 2^{-j/2} \max_{\Pi\in\mathcal{P}_{m,j}} \bra{\omega}\Pi\ket{\omega},
 \end{equation}
-where $\mathcal{P}_{m,j}$ is the set of rank-$2^j$ stabilizer projectors on $m$ qubits. A state (or unnormalized witness) $\ket{\omega}$ is \emph{stabilizer-aligned} if $F_j(\omega)\le F_0(\omega)$ for all $0\le j\le m$. We observe that a single Euclidean norm bound on an optimal dual witness suffices to establish stabilizer alignment for \emph{any} number of qubits $m$.
+where $\mathcal{P}_{m,j}$ is the set of rank-$2^j$ stabilizer projectors on $m$ qubits. A state (or unnormalized witness) $\ket{\omega}$ is \emph{stabilizer-aligned} if $F_j(\omega)\le F_0(\omega)$ for all $0\le j\le m$. By Lemma~11 and Corollary~4 of Bravyi et~al.~\cite{bbccgh19}, any normalized state $\ket{\hat{\omega}}$ with $F_0(\hat{\omega})\ge 1/4$---equivalently, any dual witness $\ket{\omega}$ with $F_0(\omega)=1$ and $\|\omega\|^2\le 4$---is automatically stabilizer-aligned. Applying this criterion to the optimal dual witnesses of our resource families (which differ strictly from the states themselves for $\ket{\psi_k}$ and $\ket{G_2}$, and all satisfy the tighter bound $\|\omega\|^2\le 8/3 < 2\sqrt{2} < 4$) yields exact mixed-width multiplicativity across all families studied in this paper.
 
-\begin{theorem}[Universal norm criterion for stabilizer alignment and mixed multiplicativity]\label{thm:alignment}
+\begin{theorem}[Mixed-family multiplicativity via stabilizer-aligned dual witnesses]\label{thm:alignment}
 \leavevmode
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item \emph{Norm criterion.} Let $\ket{\omega}\in(\C^2)^{\otimes m}$ be any vector satisfying $F_0(\omega)=1$ and
-\begin{equation}\label{eq:norm-crit}
-\|\omega\|^2 \le 2\sqrt{2}.
-\end{equation}
-Then $F_j(\omega)\le 1 = F_0(\omega)$ for every $0\le j\le m$, so the normalized state $\ket{\hat{\omega}}=\ket{\omega}/\|\omega\|$ is stabilizer-aligned.
-\item \emph{Mixed-family multiplicativity.} Let $\ket{\varphi_1},\dots,\ket{\varphi_r}$ be any finite collection of pure states, each admitting an optimal dual witness $\ket{\omega_i}$ satisfying $F_0(\omega_i)=1$, $|\braket{\omega_i}{\varphi_i}|^2=\xi(\ket{\varphi_i})$, and $\|\omega_i\|^2\le 2\sqrt{2}$. Then
+\item \emph{Norm sufficient condition (Bravyi et~al.~\cite{bbccgh19}, Lemma~11 and Corollary~4).} Let $\ket{\omega}\in(\C^2)^{\otimes m}$ be any vector satisfying $F_0(\omega)=1$ and $\|\omega\|^2 \le 4$. Then $F_j(\omega)\le 1 = F_0(\omega)$ for every $0\le j\le m$, so the normalized state $\ket{\hat{\omega}}=\ket{\omega}/\|\omega\|$ is stabilizer-aligned. Moreover, for the sub-regime $\|\omega\|^2\le 2\sqrt{2}$, stabilizer alignment admits a self-contained elementary proof requiring only the $j\in\{1,2\}\cap[1,m]$ projective stabilizer $3$-design ratio $\E[p^3]/\E[p^2]=3/(2^j+2)$.
+\item \emph{Mixed-family multiplicativity.} Let $\ket{\varphi_1},\dots,\ket{\varphi_r}$ be any finite collection of pure states, each admitting an optimal dual witness $\ket{\omega_i}$ satisfying $F_0(\omega_i)=1$, $|\braket{\omega_i}{\varphi_i}|^2=\xi(\ket{\varphi_i})$, and $\|\omega_i\|^2\le 4$. Then
 \begin{equation}\label{eq:mixed-mult}
 \xi\!\left(\bigotimes_{i=1}^r \ket{\varphi_i}\right) = \prod_{i=1}^r \xi(\ket{\varphi_i}).
 \end{equation}
-In particular,~\eqref{eq:mixed-mult} holds for arbitrary mixed tensor products drawn from all five resource families analyzed in this paper: $\ket{\psi_k}$ ($k\ge 4$), $\ket{\mathrm{CCZ}}$, $1$-shared-wire $k$-$\mathrm{CCZ}$ stars $\ket{\Psi_k}$ ($k\ge 2$, Theorem~\ref{thm:ccz-stars}), the two-step three-qubit Grover state $\ket{G_2}$ (Theorem~\ref{thm:grover-period3}), and the single-qubit equatorial states $\ket{R}$ and $\ket{T}$.
+In particular,~\eqref{eq:mixed-mult} holds for arbitrary mixed tensor products drawn from all five resource families analyzed in this paper (grouping the Clifford-equivalent $2$-shared-wire stars $\ket{\Phi^{(2)}_k}$ with $\ket{\mathrm{CCZ}}$ and grouping the single-qubit equatorial states $\ket{R},\ket{T}$ together):
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item single-marked multi-controlled phase states $\ket{\psi_k}$ ($k\ge 4$, Theorem~\ref{thm:ckz-extent}),
+\item $\ket{\mathrm{CCZ}}$ and $2$-shared-wire stars $\ket{\Phi^{(2)}_k}$ ($k\ge 1$, Theorem~\ref{thm:ccz-stars}(2)),
+\item $1$-shared-wire $k$-$\mathrm{CCZ}$ fan-out stars $\ket{\Psi_k}$ ($k\ge 2$, Theorem~\ref{thm:ccz-stars}(3)),
+\item the two-step three-qubit Grover state $\ket{G_2}$ (Theorem~\ref{thm:grover-period3}(1)), and
+\item the single-qubit equatorial states $\ket{R}$ and $\ket{T}$ (Theorem~\ref{thm:grover-period3}(2)).
+\end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(1), $j=0$ holds by hypothesis. Fix $j\in\{1,2\}$ and any rank-$2^j$ stabilizer projector $\Pi\in\mathcal{P}_{m,j}$. Choose an $m$-qubit Clifford unitary $U$ mapping $\operatorname{Im}(\Pi)$ onto $\C^{2^j}\otimes\ket{0^{m-j}}$, and write $U\Pi\ket{\omega}=\ket{v}\otimes\ket{0^{m-j}}$ with $\ket{v}\in\C^{2^j}$. If $v=0$, $\bra{\omega}\Pi\ket{\omega}=0\le 2^{j/2}$. Otherwise put $\ket{\tilde{v}}:=\ket{v}/\|v\|$. Because the set $\Stab_j$ of $j$-qubit stabilizer states forms an exact complex projective $3$-design on $\C^{d}$ ($d=2^j$)~\cite{webb16,zhu17} (also verified directly entry-by-entry in exact rational arithmetic for $j=1,2$ in \texttt{verify.py}), the second and third moments of $p(\phi):=|\braket{\phi}{\tilde{v}}|^2$ over $\phi\sim\operatorname{Unif}(\Stab_j)$ satisfy $\E[p^2]=\binom{d+1}{2}^{-1}$ and $\E[p^3]=\binom{d+2}{3}^{-1}$. Since $0\le p(\phi)\le F_0(\tilde{v})$, we have $\E[p^3]\le F_0(\tilde{v})\,\E[p^2]$ and hence
+The full threshold $\|\omega\|^2\le 4$ is Corollary~4 of Bravyi et~al.~\cite{bbccgh19} applied to $\ket{\hat{\omega}}=\ket{\omega}/\|\omega\|$, which satisfies $F_0(\hat{\omega})=F_0(\omega)/\|\omega\|^2=1/\|\omega\|^2\ge 1/4$. For completeness in the sub-regime $\|\omega\|^2\le 2\sqrt{2}$ (which already covers all five families below), we include a short elementary proof avoiding the $j=3$ analysis of~\cite{bbccgh19}: $j=0$ holds by hypothesis; for any $j\in\{1,2\}\cap[1,m]$ and any $\Pi\in\mathcal{P}_{m,j}$, choose an $m$-qubit Clifford unitary $U$ mapping $\operatorname{Im}(\Pi)$ onto $\C^{2^j}\otimes\ket{0^{m-j}}$ and write $U\Pi\ket{\omega}=\ket{v}\otimes\ket{0^{m-j}}$ with $\ket{v}\in\C^{2^j}$. If $v=0$, $\bra{\omega}\Pi\ket{\omega}=0\le 2^{j/2}$. Otherwise set $\ket{\tilde{v}}:=\ket{v}/\|v\|$. Because $\Stab_j$ forms an exact complex projective $3$-design on $\C^{d}$ ($d=2^j$)~\cite{kg15,webb16,zhu17} (also verified entry-by-entry in exact rational arithmetic for $j=1,2$ in \texttt{verify.py}), the second and third moments of $p(\phi):=|\braket{\phi}{\tilde{v}}|^2$ over $\phi\sim\operatorname{Unif}(\Stab_j)$ satisfy $\E[p^2]=\binom{d+1}{2}^{-1}$ and $\E[p^3]=\binom{d+2}{3}^{-1}$. Since $0\le p(\phi)\le F_0(\tilde{v})$, we have $\E[p^3]\le F_0(\tilde{v})\,\E[p^2]$ and hence
 \[
 F_0(\tilde{v}) \ge \frac{\E[p^3]}{\E[p^2]} = \frac{\binom{d+1}{2}}{\binom{d+2}{3}} = \frac{3}{2^j+2}
 = \begin{cases}
@@ -185,41 +188,40 @@ F_0(\tilde{v}) \ge \frac{\E[p^3]}{\E[p^2]} = \frac{\binom{d+1}{2}}{\binom{d+2}{3
 1/2 = 2^{-2/2}, & j=2.
 \end{cases}
 \]
-Therefore $2^{-j/2}\bra{\omega}\Pi\ket{\omega} = 2^{-j/2}\|v\|^2 \le \|v\|^2 F_0(\tilde{v}) = \max_{\phi\in\Stab_j}|\braket{\phi\otimes 0^{m-j}}{U\omega}|^2 \le F_0(\omega)=1$, so $F_j(\omega)\le 1$ for $j\in\{1,2\}$. Finally, for every $j\ge 3$ and every projector $\Pi\in\mathcal{P}_{m,j}$,
+Therefore $2^{-j/2}\bra{\omega}\Pi\ket{\omega} = 2^{-j/2}\|v\|^2 \le \|v\|^2 F_0(\tilde{v}) = \max_{\phi\in\Stab_j}|\braket{\phi\otimes 0^{m-j}}{U\omega}|^2 \le F_0(\omega)=1$, so $F_j(\omega)\le 1$ for $j\in\{1,2\}\cap[1,m]$. Finally, for every $j\ge 3$ (when $m\ge 3$) and every $\Pi\in\mathcal{P}_{m,j}$,
 \[
-2^{-j/2}\bra{\omega}\Pi\ket{\omega} \le 2^{-j/2}\|\omega\|^2 \le 2^{-3/2}\cdot 2\sqrt{2} = 1 = F_0(\omega),
+2^{-j/2}\bra{\omega}\Pi\ket{\omega} \le 2^{-j/2}\|\omega\|^2 \le 2^{-3/2}\cdot 2\sqrt{2} = 1 = F_0(\omega).
 \]
-proving~(1).
 
 For~(2), each normalized state $\ket{\hat{\omega}_i}=\ket{\omega_i}/\|\omega_i\|$ is stabilizer-aligned by~(1). By Bravyi et~al.~\cite{bbccgh19} (Section~6, Theorem~5), stabilizer fidelity is multiplicative on stabilizer-aligned states: $F_0(\bigotimes_i \ket{\hat{\omega}_i}) = \prod_i F_0(\ket{\hat{\omega}_i})$. Multiplying both sides by $\prod_i \|\omega_i\|^2$ yields $F_0(\Omega)=1$ for the product witness $\ket{\Omega}:=\bigotimes_{i=1}^r \ket{\omega_i}$. By dual optimality~\eqref{eq:dual-def} and submultiplicativity,
 \[
 \prod_{i=1}^r \xi(\ket{\varphi_i}) = \prod_{i=1}^r |\braket{\omega_i}{\varphi_i}|^2 = |\braket{\Omega}{\bigotimes_{i=1}^r\varphi_i}|^2 \le \xi\!\left(\bigotimes_{i=1}^r\ket{\varphi_i}\right) \le \prod_{i=1}^r \xi(\ket{\varphi_i}).
 \]
-It remains to check~\eqref{eq:norm-crit} for each of the five families:
+It remains to verify $\|\omega\|^2\le 8/3 < 2\sqrt{2} < 4$ for each of the five families:
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \emph{$\ket{\psi_k}$ ($k\ge 4$):} $\|\omega_k\|^2 = \frac{2-2t}{(1-t)^2}=\frac{2}{1-t}\le \frac{8}{3} \approx 2.667 < 2\sqrt{2}\approx 2.828$.
-\item \emph{$\ket{\mathrm{CCZ}}$:} $\ket{\omega_{\mathrm{CCZ}}}=\frac{4}{3}\ket{\mathrm{CCZ}}$ satisfies $F_0(\omega_{\mathrm{CCZ}})=1$ and $\|\omega_{\mathrm{CCZ}}\|^2=16/9\approx 1.778 < 2\sqrt{2}$.
+\item \emph{$\ket{\mathrm{CCZ}}$ (and $\ket{\Phi^{(2)}_k}$ by Clifford/ancilla invariance):} $\ket{\omega_{\mathrm{CCZ}}}=\frac{4}{3}\ket{\mathrm{CCZ}}$ satisfies $F_0(\omega_{\mathrm{CCZ}})=1$ and $\|\omega_{\mathrm{CCZ}}\|^2=16/9\approx 1.778 < 2\sqrt{2}$.
 \item \emph{$\ket{\Psi_k}$ ($k\ge 2$, Theorem~\ref{thm:ccz-stars}):} $\ket{\omega_{\Psi_k}}=\sqrt{2}\ket{\Psi_k}$ satisfies $F_0(\omega_{\Psi_k})=1$ and $\|\omega_{\Psi_k}\|^2=2 < 2\sqrt{2}$.
 \item \emph{$\ket{G_2}$ (Theorem~\ref{thm:grover-period3}):} $\ket{w}=\ket{0^3}-\frac{1}{3}\sum_{x\neq 0}\ket{x}$ satisfies $F_0(w)=1$ and $\|w\|^2 = 1 + 7/9 = 16/9 < 2\sqrt{2}$.
 \item \emph{$\ket{T}$ and $\ket{R}$:} $\ket{\omega_T}=\ket{T}/\cos(\pi/8)$ and $\ket{\omega_R}=S\ket{T}/\cos(\pi/8)$ satisfy $F_0=1$ and $\|\omega\|^2=\sec^2(\pi/8)=4-2\sqrt{2}\approx 1.172 < 2\sqrt{2}$. \qedhere
 \end{itemize}
 \end{proof}
 
-\section{Pure-Real \texorpdfstring{$\mathrm{CCZ}$}{CCZ} Decomposition and Overlapping \texorpdfstring{$\mathrm{CCZ}$}{CCZ} Stars}
+\section{Pure-Real \texorpdfstring{$\mathrm{CCZ}$}{CCZ} Expansion, Overlapping \texorpdfstring{$\mathrm{CCZ}$}{CCZ} Stars, and Slicing}
 
-While Theorem~\ref{thm:alignment} proves that independent multi-controlled phase states pay their full multiplicative extent, structured quantum circuits (adders, Toffoli networks, and multi-qubit Grover oracles) frequently share control wires across many $\mathrm{CCZ}$ gates. Theorem~\ref{thm:ccz-stars} gives both a pure-real $\F$-quadratic decomposition for isolated $\mathrm{CCZ}$ gates and exact submultiplicative extent collapses for overlapping $\mathrm{CCZ}$ stars.
+While Theorem~\ref{thm:alignment} proves that independent multi-controlled phase states pay their full multiplicative extent, structured quantum circuits (adders, Toffoli networks, and multi-qubit Grover oracles) frequently share control wires across many $\mathrm{CCZ}$ gates. Theorem~\ref{thm:ccz-stars} records the explicit Boolean-polynomial form of Bravyi et~al.'s pure-real $\mathrm{CCZ}$ decomposition~\cite{bbccgh19}, proves exact submultiplicative extent collapses for overlapping $\mathrm{CCZ}$ stars, and integrates both into a rank-sensitive stabilizer-overlap estimator.
 
-\begin{theorem}[Pure-real $\mathrm{CCZ}$ identity and overlapping $\mathrm{CCZ}$-star compression]\label{thm:ccz-stars}
+\begin{theorem}[Pure-real $\mathrm{CCZ}$ expansion, overlapping $\mathrm{CCZ}$-star compression, and slicing]\label{thm:ccz-stars}
 \leavevmode
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item \emph{Pure-real $8$-term $\F$-quadratic $\mathrm{CCZ}$ identity.} For all $(x_0,x_1,x_2)\in\F^3$,
+\item \emph{Pure-real $8$-term $\F$-quadratic $\mathrm{CCZ}$ expansion (Bravyi et~al.~\cite{bbccgh19}, eqs.~(107)--(108)).} Expanding $\frac{1}{6}\sum_{Q\in\langle X_1\mathrm{CZ}_{23},\,X_2\mathrm{CZ}_{13},\,X_3\mathrm{CZ}_{12}\rangle}Q\ket{+++}$ in the computational basis gives, for all $(x_0,x_1,x_2)\in\F^3$,
 \begin{align}\label{eq:ccz-8}
 (-1)^{x_0 x_1 x_2} = \frac{1}{6}\Bigl[&1 + (-1)^{x_1 x_2} + (-1)^{x_0 x_2} + (-1)^{x_0 x_1}
 + (-1)^{(1+x_0+x_1)x_2} \nonumber\\
 &+ (-1)^{(1+x_0+x_2)x_1} + (-1)^{(1+x_1+x_2)x_0}
 - (-1)^{x_0+x_1+x_2+x_0 x_1+x_0 x_2+x_1 x_2}\Bigr].
 \end{align}
-Each of the eight summands is a real $\F$-quadratic phase state attaining the maximum stabilizer overlap $3/4$ with $\ket{\mathrm{CCZ}}$ (the unique eight maximizers among all $512$ diagonal $\Z_4$-quadratic states on $3$ qubits), achieving the optimal extent $(8/6)^2=16/9$ of Bravyi et~al.~\cite{bbccgh19} with zero complex phases.
+Moreover, exhaustive exact integer enumeration over all $512$ diagonal $\Z_4$-quadratic phase states on $3$ qubits (together with the proper-affine-support ceiling $1/\sqrt{2}<3/4$) certifies that these eight pure-real $\F$-quadratic phase states are the unique global stabilizer-fidelity maximizers for $\ket{\mathrm{CCZ}}$ up to global phase, each attaining $|\braket{\phi}{\mathrm{CCZ}}|=3/4$ and matching $\xi(\ket{\mathrm{CCZ}})=(8/6)^2=16/9$.
 \item \emph{Two-shared-wire $\mathrm{CCZ}$ star.} For every $k\ge 1$, the $(k+2)$-qubit state $\ket{\Phi^{(2)}_k}:=\prod_{j=1}^k \mathrm{CCZ}(0,1,j+1)\ket{+^{k+2}}$ is Clifford-equivalent to $\ket{\mathrm{CCZ}}\otimes\ket{+^{k-1}}$ and hence has exact stabilizer extent $\xi(\ket{\Phi^{(2)}_k})=16/9$ independent of $k$.
 \item \emph{One-shared-wire $k$-$\mathrm{CCZ}$ fan-out star.} For every $k\ge 2$, define the $(2k+1)$-qubit state
 \begin{equation}\label{eq:psi-star}
@@ -230,18 +232,22 @@ Then $F_0(\ket{\Psi_k})=1/2$ and exact stabilizer extent is
 \xi(\ket{\Psi_k}) = 2 \qquad (\forall k\ge 2),
 \end{equation}
 an exponential compression relative to the independent gate-product extent $(16/9)^k$.
-\item \emph{Unified slice-plus-$\mathrm{CCZ}$ bound.} Any cubic phase polynomial $P_3(x)=Q_0(x)+\sum_{a=1}^r \ell_a(x) Q_a(x)+\sum_{b=1}^g \ell_{b,1}(x)\ell_{b,2}(x)\ell_{b,3}(x)$ over $\F^d$ (with linear forms $\ell$ and quadratic forms $Q_0,Q_a$) has associated phase state $\ket{P_3}=2^{-d/2}\sum_{x\in\F^d}(-1)^{P_3(x)}\ket{x}$ obeying $\xi(\ket{P_3})\le 2^r(16/9)^g$. Consequently, unbiased Monte Carlo sampling over $r$ uniform slice bits and $g$ uniform draws from~\eqref{eq:ccz-8}, using exact $O(d^3)$ real quadratic Gauss sums per draw, estimates any normalized circuit amplitude $A$ to additive error $\varepsilon$ with confidence $1-\delta$ in $O(d^3\, 2^r (16/9)^g \varepsilon^{-2}\log(2/\delta))$ deterministic arithmetic operations.
+\item \emph{Rank-sensitive slice-plus-$\mathrm{CCZ}$ extent bound and stabilizer-overlap estimator.} Let $P_3(x)=Q_0(x)+\sum_{a=1}^r \ell_a(x) Q_a(x)+\sum_{b=1}^g \ell_{b,1}(x)\ell_{b,2}(x)\ell_{b,3}(x)$ be a cubic polynomial over $\F^d$ (with linear forms $\ell$ and quadratic forms $Q_0,Q_a$), define the linear map $L(x):=(\ell_1(x),\dots,\ell_r(x))\in\F^r$ of rank $s:=\rk_{\F}(L)\le\min(r,d)$, and let $\ket{P_3}:=2^{-d/2}\sum_{x\in\F^d}(-1)^{P_3(x)}\ket{x}$. Then
+\begin{equation}\label{eq:slice-extent}
+\xi(\ket{P_3}) \le 2^s(16/9)^g \le 2^r(16/9)^g.
+\end{equation}
+Furthermore, for any normalized $d$-qubit stabilizer state $\ket{\chi}\in\Stab_d$, any $\varepsilon>0$, and any $0<\delta<1$, unbiased importance sampling over the $2^s\cdot 8^g$ pure-real stabilizer terms of this decomposition produces an estimate $\widehat{A}$ of $A:=\braket{\chi}{P_3}$ satisfying $\Pr[|\widehat{A}-A|\le\varepsilon]\ge 1-\delta$ using $N=\lceil 4\cdot 2^s(16/9)^g \varepsilon^{-2}\ln(4/\delta)\rceil$ independent draws (or $N=\lceil 2\cdot 2^s(16/9)^g \varepsilon^{-2}\ln(2/\delta)\rceil$ when $\ket{\chi}$ is real), with preprocessing cost $O(rd\min(r,d))$ bit operations and $O(d^3+(r+g)d^2)$ arithmetic operations per draw (in bit complexity, an extra $\widetilde{O}(d)$ factor accounts for exact $O(d)$-bit Gaussian-integer sums).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Part~(1) is checked directly on all $8$ points of $\F^3$: at $(1,1,1)$ the eight bracketed terms evaluate to $(+1,-1,-1,-1,-1,-1,-1,-1)=-6$, while at every other input $x\neq(1,1,1)$ exactly seven terms equal $+1$ and one equals $-1$, summing to $+6$. The primal $\ell_1$-norm is $8\cdot(1/6)=4/3$, giving $\xi(\ket{\mathrm{CCZ}})\le 16/9$, matched by the dual bound $1/F_0(\ket{\mathrm{CCZ}})=16/9$~\cite{bbccgh19}.
+For~(1), pointwise evaluation on all $8$ points of $\F^3$ confirms~\eqref{eq:ccz-8}: at $(1,1,1)$ the eight bracketed terms evaluate to $(+1,-1,-1,-1,-1,-1,-1,-1)=-6$, while at every $x\neq(1,1,1)$ exactly seven equal $+1$ and one equals $-1$, summing to $+6$. Any stabilizer state supported on a proper affine subspace $A\subsetneq\F^3$ has $|A|\le 4$, so Cauchy--Schwarz yields $|\braket{\phi}{\mathrm{CCZ}}|\le\sqrt{4/8}=1/\sqrt{2}<3/4$. On full support $A=\F^3$, exact integer enumeration in \texttt{verify.py} over all $512$ normalized $\Z_4$-quadratic phases $q(x)$ (with $q(0)=0$) finds maximum squared unnormalized overlap $|\sum_x i^{-q(x)}(-1)^{x_0 x_1 x_2}|^2 = 36$ (hence $|\braket{\phi}{\mathrm{CCZ}}|=6/8=3/4$), attained by precisely $8$ patterns, all having even linear $\Z_4$ coefficients---the eight pure-real states in~\eqref{eq:ccz-8}.
 
-For~(2), $\sum_{j=1}^k x_0 x_1 x_{j+1} = x_0 x_1 (\bigoplus_{j=1}^k x_{j+1})$, so conjugating by $\prod_{j=2}^k \mathrm{CNOT}_{j+1\to 2}$ maps $\ket{\Phi^{(2)}_k}$ to $\ket{\mathrm{CCZ}}_{0,1,2}\otimes\ket{+^{k-1}}$.
+For~(2), $\sum_{j=1}^k x_0 x_1 x_{j+1} = x_0 x_1 (\bigoplus_{j=1}^k x_{j+1})$, so conjugating by $\prod_{j=2}^k \mathrm{CNOT}_{j+1\to 2}$ (an empty product for $k=1$) maps $\ket{\Phi^{(2)}_k}$ to $\ket{\mathrm{CCZ}}_{0,1,2}\otimes\ket{+^{k-1}}$. Clifford and stabilizer-ancilla invariance give $\xi(\ket{\Phi^{(2)}_k})=\xi(\ket{\mathrm{CCZ}})=16/9$.
 
 For~(3), splitting $\ket{\Psi_k}$ on $x_0\in\{0,1\}$ gives the exact two-stabilizer decomposition
 \[
-\ket{\Psi_k} = \frac{1}{\sqrt{2}}\ket{0}\otimes\ket{+^{2k}} + \frac{1}{\sqrt{2}}\ket{1}\otimes\left(\mathrm{CZ}^{\otimes k}\ket{+^{2k}}\right),
+\ket{\Psi_k} = \frac{1}{\sqrt{2}}\ket{0}\otimes\ket{+^{2k}} + \frac{1}{\sqrt{2}}\ket{1}\otimes\left(\prod_{j=1}^k \mathrm{CZ}_{u_j,v_j}\ket{+^{2k}}\right),
 \]
 which yields the primal upper bound $\xi(\ket{\Psi_k})\le (\frac{1}{\sqrt{2}}+\frac{1}{\sqrt{2}})^2 = 2$. Conversely, let $\ket{\phi}\in\Stab_{2k+1}$ have affine support $A\subseteq\F^{2k+1}$ and $\Z_4$-quadratic phase $q$.
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -262,57 +268,67 @@ For every $k\ge 2$, $(1+2^{-k})/2 \le 5/8 = 0.625 < 1/\sqrt{2}\approx 0.7071$.
 \end{itemize}
 Thus $F_0(\ket{\Psi_k})=1/2$ and $\xi(\ket{\Psi_k})\ge 1/F_0(\ket{\Psi_k})=2$, proving~\eqref{eq:star-extent}.
 
-For~(4), expanding each of the $r$ terms $(-1)^{\ell_a(x)Q_a(x)} = \mathbf{1}_{\ell_a(x)=0} + \mathbf{1}_{\ell_a(x)=1}(-1)^{Q_a(x)}$ branches into $2^r$ quadratic cosets of unit $\ell_2$-norm weight $2^{-r/2}$ (total $\ell_1$-norm factor $2^{r/2}$), and substituting~\eqref{eq:ccz-8} into each of the $g$ cubic terms contributes an $\ell_1$-norm factor $(4/3)^g$, giving $\xi(\ket{P_3})\le (2^{r/2}(4/3)^g)^2 = 2^r(16/9)^g$. Unbiased importance sampling over the $2^r\cdot 8^g$ pure-real quadratic terms has second moment at most $2^r(16/9)^g$, so Hoeffding's bound yields the stated sample complexity, with each real quadratic Gauss sum evaluated exactly in $O(d^3)$ operations via $\F$-symplectic elimination.
+For~(4), let $U:=\operatorname{Im}(L)\subseteq\F^r$, so $|U|=2^s$. Partitioning $\F^d$ into the $2^s$ nonempty affine fibers $A_y:=\{x\in\F^d : L(x)=y\}$ ($y\in U$), each of size $2^{d-s}$, gives $\ket{P_3}=\sum_{y\in U} 2^{-s/2}\ket{P_3|_{A_y}}$, where each normalized fiber state $\ket{P_3|_{A_y}}:=2^{-(d-s)/2}\sum_{x\in A_y}(-1)^{P_3(x)}\ket{x}$ has all $r$ terms $\ell_a(x)Q_a(x)$ collapsed to the quadratic polynomial $\sum_a y_a Q_a(x)$ on $A_y$. Expanding each of the $g$ remaining cubic terms $\ell_{b,1}(x)\ell_{b,2}(x)\ell_{b,3}(x)$ via~\eqref{eq:ccz-8} produces an exact decomposition $\ket{P_3}=\sum_{j=1}^{2^s 8^g} c_j \ket{\phi_j}$ into normalized pure-real stabilizer states $\ket{\phi_j}$ with uniform magnitudes $|c_j|=2^{-s/2}6^{-g}$ and total $\ell_1$-norm $L_{\mathrm{tot}}:=\sum_j |c_j| = 2^{s/2}(4/3)^g$, proving~\eqref{eq:slice-extent}.
+
+For the overlap estimator, compute a basis of $U$ and an affine parametrization of $A_y$ via Gaussian elimination on $L$ in $O(rd\min(r,d))$ bit operations. Drawing an index $j$ uniformly from $\{1,\dots,2^s 8^g\}$ (which equals importance sampling $p(j)=|c_j|/L_{\mathrm{tot}}$ because all $|c_j|$ are equal) and setting $X:=L_{\mathrm{tot}}\,\operatorname{sgn}(c_j)\braket{\chi}{\phi_j}$ gives $\E[X]=A$ and the almost-sure bound $|X|\le L_{\mathrm{tot}}$ (since $\ket{\chi}$ and $\ket{\phi_j}$ are unit vectors). Thus $\operatorname{Re}(X),\operatorname{Im}(X)\in[-L_{\mathrm{tot}},L_{\mathrm{tot}}]$ almost surely. Applying Hoeffding's inequality to the empirical mean $\widehat{A}=\frac{1}{N}\sum_{t=1}^N X_t$ on its real and imaginary parts separately (each with error $\varepsilon/\sqrt{2}$ and failure probability $\delta/2$; or directly on $[-L_{\mathrm{tot}},L_{\mathrm{tot}}]$ when $\ket{\chi}$ is real) gives $\Pr[|\widehat{A}-A|\le\varepsilon]\ge 1-\delta$ for $N=\lceil 4 L_{\mathrm{tot}}^2 \varepsilon^{-2}\ln(4/\delta)\rceil$. Per draw, assembling the fiber quadratic form and the $g$ chosen terms from~\eqref{eq:ccz-8} costs $O((r+g)d^2)$ operations, while intersecting the affine supports of $\ket{\chi}$ and $\ket{\phi_j}$ and evaluating the resulting $\Z_4$-quadratic Gauss sum by exact $\F$-symplectic elimination costs $O(d^3)$ arithmetic operations. Note that a circuit path sum $2^{-h/2}\sum_{x\in\F^d}(-1)^{P_3(x)} = 2^{d-h/2}\braket{+^d}{P_3}$ inherits the normalization prefactor $2^{d-h/2}$ unless bounded separately.
 \end{proof}
 
-\begin{remark}[Live $60$-variable $54$-$\mathrm{CCZ}$ benchmark and resource-vs-circuit caveat]
-In \texttt{verify.py}, we exhaustively confirm $\rk_{\F}(M_0)+\rk_{\F}(M_0+B_4)\ge 4$ over all $1{,}024$ symmetric $4\times 4$ binary matrices (covering every $\Z_4$ linear diagonal), and execute the unified slice-plus-$\mathrm{CCZ}$ estimator on a connected $60$-variable non-planar $\{H,\mathrm{CCZ}\}$ circuit combining two $25$-$\mathrm{CCZ}$ fan-out stars with the $4$-$\mathrm{CCZ}$ two-step Grover block ($54$ total $\mathrm{CCZ}$ gates, $378$ equivalent $T$ gates): the effective extent drops from $(16/9)^{54}\approx 2.86\times 10^{13}$ to $2^2(16/9)^4\approx 39.95$, matching the exact reference amplitude ($0.0884$) within $0.049$ in $1{,}024$ draws. We emphasize that resource-state extent lower bounds do not automatically lower-bound the classical simulation cost of a specific circuit family: as Theorem~\ref{thm:grover-period3}(1) illustrates next, an actual output state can have vastly smaller stabilizer extent than the product of the resource extents of its constituent gates.
+\begin{remark}[Exhaustive $4\times 4$ rank audit, scaled $60$-variable empirical benchmark, and resource caveat]
+In \texttt{verify.py}, we exhaustively confirm $\rk_{\F}(M_0)+\rk_{\F}(M_0+B_4)\ge 4$ over all $1{,}024$ symmetric $4\times 4$ binary matrices (giving full-support overlap ceiling $5/8 < 1/\sqrt{2}$), verify $2$-shared-wire Clifford equivalence exactly on $\F^{k+2}$ for $k=1,\dots,4$, and run a seeded empirical benchmark of the slice-plus-$\mathrm{CCZ}$ sampler on a connected (verified via BFS) $60$-variable, $54$-cubic-term scaled cubic exponential sum combining the $12$-variable $4$-cubic-term Grover polynomial with two $25$-term quadratic star blocks on $46$ shared body variables ($54$ cubic terms; naive $7$-per-$\mathrm{CCZ}$ compilation would use $378$ $T$ gates, not claiming optimal $T$-count). Because this benchmark normalizes the $60$-variable sum by $2^{-15/2}/|\text{\texttt{exact\_star\_sum}}|$ rather than deriving a Hadamard count from an explicit unitary circuit, it is presented strictly as a scaled cubic partition-sum demonstration: the decomposition-cost upper bound drops from $(16/9)^{54}\approx 3.11\times 10^{13}$ to $2^2(16/9)^4\approx 39.95$, and $1{,}024$ draws (RNG seed \texttt{20261212}) give $0.0393$ against the exact value $0.0884$ (observed absolute error $\approx 0.0491 < 0.05$; verifier assertion threshold $<0.25$). We emphasize that resource-state extent lower bounds do not automatically lower-bound the classical simulation cost of a specific circuit family: as Theorem~\ref{thm:grover-period3}(1) illustrates next, an actual output state can have vastly smaller stabilizer extent than the product of the extents of its constituent gates.
 \end{remark}
 
-\section{Exact Two-Step Grover Extent and Period-\texorpdfstring{$3$}{3} Planar Barriers}
+\section{Exact Two-Step Grover Extent and Period-\texorpdfstring{$3$}{3} Planar Reductions}
 
-Our final theorem resolves two contrasting non-Clifford case studies: the exact output-state extent of two-step three-qubit Grover search, and the complementary behavior of Clifford stabilizer-extent sampling versus planar Fisher--Kasteleyn Pfaffian contraction on period-$3$ phase circuits.
+Our final theorem resolves two contrasting non-Clifford case studies: the exact output-state extent of two-step three-qubit Grover search, and the exact relation between period-$3$ equatorial stabilizer extent and planar Fisher--Kasteleyn $S$-join Pfaffian expansions.
 
-\begin{theorem}[Two-step Grover extent and period-$3$ Clifford vs.\ Fisher--Kasteleyn duality]\label{thm:grover-period3}
+\begin{theorem}[Two-step Grover extent and period-$3$ Clifford vs.\ planar $S$-join expansion]\label{thm:grover-period3}
 \leavevmode
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item \emph{Exact two-step three-qubit Grover output extent.} After shifting the marked basis state to $0^3$, the two-step three-qubit Grover output state is (up to global phase)
 \begin{equation}\label{eq:grover-g2}
 \ket{G_2} = \frac{11\ket{0^3} - \sum_{x\in\F^3\setminus\{0\}}\ket{x}}{\sqrt{128}}.
 \end{equation}
-Its exact stabilizer extent is
+Its exact stabilizer fidelity is $F_0(\ket{G_2})=121/128$ and its exact stabilizer extent is
 \begin{equation}\label{eq:grover-extent}
 \xi(\ket{G_2}) = \frac{25}{18} \approx 1.3889,
 \end{equation}
-which strictly exceeds the fidelity lower bound $1/F_0(\ket{G_2})=128/121\approx 1.0579$ while remaining far below the gate-product extent $(16/9)^4=65{,}536/6{,}561\approx 9.9887$ of its four constituent $\mathrm{CCZ}$ gates.
-\item \emph{Period-$3$ equatorial extent.} Let $R=\operatorname{diag}(1,\omega)$ with $\omega=e^{2\pi i/3}$ and $\ket{R}=R\ket{+}$. Then $S^\dagger\ket{R}$ admits the optimal two-stabilizer decomposition $e^{i(\pi/6)x}=\alpha\cdot 1+\beta\cdot i^x$ with $\alpha=(e^{i\pi/6}-i)/(1-i)$ and $\beta=(1-e^{i\pi/6})/(1-i)$, giving exact stabilizer extent (specializing the single-qubit equatorial formula of~\cite{bbccgh19})
+strictly exceeding $1/F_0(\ket{G_2})=128/121\approx 1.0579$ while remaining far below the gate-product extent $(16/9)^4=65{,}536/6{,}561\approx 9.9887$ of its four constituent $\mathrm{CCZ}$ gates.
+\item \emph{Period-$3$ equatorial extent.} Let $R=\operatorname{diag}(1,\omega)$ with $\omega=e^{2\pi i/3}$ and $\ket{R}=R\ket{+}$. Then $S^\dagger\ket{R}$ admits the optimal two-stabilizer decomposition $e^{i(\pi/6)x}=\alpha\cdot 1+\beta\cdot i^x$ with $\alpha=(e^{i\pi/6}-i)/(1-i)$ and $\beta=(1-e^{i\pi/6})/(1-i)$, giving exact stabilizer extent (specializing the single-qubit equatorial formula of~\cite{bbccgh19}) for all $f\ge 0$:
 \begin{equation}\label{eq:xi-R}
-\xi(\ket{R}^{\otimes f}) = \left(\frac{\sqrt{2}+\sqrt{3}-1}{2}\right)^{2f} = \left(\frac{\cos(\pi/24)}{\cos(\pi/8)}\right)^{2f} \approx (1.151613)^f < \xi(\ket{T})^f.
+\xi(\ket{R}^{\otimes f}) = \left(\frac{\sqrt{2}+\sqrt{3}-1}{2}\right)^{2f} = \left(\frac{\cos(\pi/24)}{\cos(\pi/8)}\right)^{2f} \approx (1.151613)^f,
 \end{equation}
-\item \emph{Planar Ising $S$-join conversion and complementary barrier.} For any embedded planar graph $G=(V,E)$ of maximum degree at most $4$ with $f=|V|$, the phase polynomial
+with strict inequality $\xi(\ket{R}^{\otimes f}) < \xi(\ket{T})^f$ for every $f\ge 1$ (and equality at $f=0$).
+\item \emph{Planar Ising $S$-join conversion and coefficient-mass growth.} For any embedded planar graph $G=(V,E)$ of maximum degree at most $4$ with $f=|V|$ and any binary vector $b\in\F^V$, the phase polynomial
 \[
 \mathcal{Z}(G,b) := \sum_{x\in\F^f} (-1)^{\sum_{\{u,v\}\in E} x_u x_v + \sum_{v\in V} b_v x_v}\,\omega^{\sum_{v\in V} x_v}
 \]
-converts identically under $\sigma_v=(-1)^{x_v}\in\{\pm 1\}$ into the complex planar Ising partition sum with uniform edge couplings $K_e = i\pi/4$ and vertex magnetic fields $h_v = -\frac{\pi}{4}\deg(v)-\frac{\pi}{2}b_v-\frac{\pi}{3}\pmod{\pi}$:
+converts identically under $\sigma_v=(-1)^{x_v}\in\{\pm 1\}$ into the complex planar Ising partition sum with uniform edge couplings $K_e = i\pi/4$ and exact real vertex magnetic fields $h_v := -\frac{\pi}{4}\deg(v)-\frac{\pi}{2}b_v-\frac{\pi}{3}\in\R$:
 \begin{equation}\label{eq:ising-sjoin}
-\mathcal{Z}(G,b) = e^{i\theta_0}\sum_{\substack{S\subseteq V\\|S|\text{ even}}} \left(\prod_{v\in S} i\sin h_v\right)\left(\prod_{v\notin S}\cos h_v\right) Z_S(G, K),
+\mathcal{Z}(G,b) = e^{i\theta_0}\sum_{\substack{S\subseteq V\\|S\cap C|\text{ even }\forall C}} \left(\prod_{v\in S} i\sin h_v\right)\left(\prod_{v\notin S}\cos h_v\right) Z_S(G, K),
 \end{equation}
-where $\theta_0 = \frac{\pi}{4}|E|+\frac{\pi}{2}\sum_v b_v+\frac{\pi}{3}f$ and each even-subset $S$-join correlation $Z_S(G,K):=\sum_{\sigma\in\{\pm 1\}^V}(\prod_{v\in S}\sigma_v)e^{\sum_{e=\{u,v\}}K_e\sigma_u\sigma_v}$ is computable with zero sign ambiguity in $O(f^3)$ deterministic time via a Fisher--Kasteleyn dimer Pfaffian~\cite{kasteleyn63,fisher66}. Conversely, on any planar subcubic instance where every vertex carries a period-$3$ phase $\omega^{x_v}$, the $S$-join magnetic-field $\ell_1$-mass is
+where $C$ ranges over the connected components of $G$, $\theta_0 := \frac{\pi}{4}|E|+\frac{\pi}{2}\sum_{v\in V} b_v+\frac{\pi}{3}f$, and each componentwise-even $S$-join correlation $Z_S(G,K):=\sum_{\sigma\in\{\pm 1\}^V}(\prod_{v\in S}\sigma_v)e^{\sum_{e=\{u,v\}}K_e\sigma_u\sigma_v}$ is computable with zero square-root branch ambiguity in $O(f^3)$ arithmetic operations via a Fisher--Kasteleyn dimer Pfaffian~\cite{kasteleyn63,fisher66} (and in exact $\Z[i]$ Pfaffian arithmetic when $K_e=i\pi/4$, where all transformed weights are $\pm i$). Letting $f_{\mathrm{odd}}$ and $f_{\mathrm{even}}$ denote the numbers of odd-degree and even-degree vertices of $G$ ($f_{\mathrm{odd}}+f_{\mathrm{even}}=f$), the unrestricted magnetic-field coefficient $\ell_1$-mass is
 \begin{equation}\label{eq:fk-mass}
 M_{\mathrm{FK}}(G,b) := \prod_{v\in V}\bigl(|\cos h_v|+|\sin h_v|\bigr)
-= \left(\sqrt{\frac{3}{2}}\right)^{f_{\mathrm{odd}}}\left(\frac{1+\sqrt{3}}{2}\right)^{f_{\mathrm{even}}} = 2^{\Omega(f)},
+= \left(\sqrt{\frac{3}{2}}\right)^{f_{\mathrm{odd}}}\left(\frac{1+\sqrt{3}}{2}\right)^{f_{\mathrm{even}}}.
 \end{equation}
-so all-vertex planar subcubic period-$3$ circuits exhibit simultaneous exponential overhead under both Clifford extent sampling~\eqref{eq:xi-R} and planar $S$-join expansion~\eqref{eq:fk-mass}.
+When $G$ is connected, the exact surviving even-subset coefficient mass is
+\begin{align}\label{eq:fk-even}
+M_{\mathrm{even}}(G,b) &:= \sum_{\substack{S\subseteq V\\|S|\text{ even}}}\prod_{v\in S}|\sin h_v|\prod_{v\notin S}|\cos h_v| \nonumber\\
+&= \frac{1}{2}\left[M_{\mathrm{FK}}(G,b) + \prod_{v\in V}\bigl(|\cos h_v|-|\sin h_v|\bigr)\right] = 2^{\Omega(f)},
+\end{align}
+whereas on disconnected graphs such as $f$ isolated vertices ($b=0$) every nonempty correlation vanishes and the surviving mass collapses to $2^{-f}$. Thus on connected all-vertex planar period-$3$ instances, both the product-resource stabilizer extent~\eqref{eq:xi-R} and the unreduced magnetic-field expansion mass~\eqref{eq:fk-even} grow exponentially in $f$ (this characterizes those two expansion schemes rather than arbitrary classical algorithms such as dynamic programming on trees or bounded-treewidth graphs).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(1), let $\mathcal{H}$ be the set of all $7$ two-dimensional linear subspaces $H\subset\F^3$ (the kernels of the $7$ nonzero linear functionals on $\F^3$). Each $H\in\mathcal{H}$ defines a normalized $3$-qubit stabilizer state
+For~(1), three-qubit Grover search with one marked string ($N=8$, rotation angle $\theta=\arcsin(1/\sqrt{8})$) starts at $\ket{+^3}=\sin\theta\ket{0^3}+\cos\theta\ket{U^\perp}$ (after shifting the marked string to $0^3$, where $\ket{U^\perp}=\frac{1}{\sqrt{7}}\sum_{x\neq 0}\ket{x}$). Two Grover iterations rotate the angle to $5\theta$, giving marked amplitude $\sin(5\theta)=16\sin^5\theta-20\sin^3\theta+5\sin\theta = \frac{16}{64\sqrt{8}}-\frac{20}{8\sqrt{8}}+\frac{5}{\sqrt{8}} = \frac{11}{\sqrt{128}}$ and unmarked amplitudes $\frac{\cos(5\theta)}{\sqrt{7}} = \frac{-1}{\sqrt{128}}$, yielding~\eqref{eq:grover-g2} (also verified across all $8$ readouts of the compiled $12$-variable path sum in \texttt{verify.py}). For the exact stabilizer fidelity $F_0(\ket{G_2})$, any $\ket{\phi}\in\Stab_3$ whose support $A$ of size $S=|A|\in\{1,2,4,8\}$ contains $0^3$ obeys $|\braket{\phi}{G_2}|\le \frac{11+(S-1)}{\sqrt{128 S}}=\frac{S+10}{\sqrt{128 S}}$, whose maximum over $S\in\{1,2,4,8\}$ occurs at $S=1$ with value $11/\sqrt{128}$ (while supports excluding $0^3$ give at most $\sqrt{S/128}\le 2/\sqrt{128}$); hence $F_0(\ket{G_2})=121/128$.
+
+To prove $\xi(\ket{G_2})=25/18$, let $\mathcal{H}$ be the set of all $7$ two-dimensional linear subspaces $H\subset\F^3$ (the kernels of the $7$ nonzero linear functionals on $\F^3$). Each $H\in\mathcal{H}$ defines a normalized $3$-qubit stabilizer state
 \[
 \ket{s_H} := \frac{1}{2}\left(\ket{0^3} - \sum_{x\in H\setminus\{0\}}\ket{x}\right)
 = \frac{1}{2}\sum_{x\in H} (-1)^{q_H(x)}\ket{x},
 \]
-where $q_H(x)=0$ at $x=0$ and $q_H(x)=1$ on the $3$ nonzero vectors of $H$, which is a rank-$2$ quadratic form on $H\cong\F^2$ (explicitly, in basis $(e_1,e_2)$ of $H$, $y_1+y_2+y_1 y_2$ vanishes at $(0,0)$ and equals $1$ at $(1,0),(0,1),(1,1)$!). Since every nonzero $x\in\F^3$ belongs to exactly $3$ planes $H\in\mathcal{H}$,
+where $q_H(x)=0$ at $x=0$ and $q_H(x)=1$ on the $3$ nonzero vectors of $H$, which is a rank-$2$ quadratic form on $H\cong\F^2$ (explicitly, in a basis $(e_1,e_2)$ of $H$, $y_1+y_2+y_1 y_2$ vanishes at $(0,0)$ and equals $1$ at $(1,0),(0,1),(1,1)$). Since every nonzero $x\in\F^3$ belongs to exactly $3$ planes $H\in\mathcal{H}$,
 \[
 \sum_{H\in\mathcal{H}} \ket{s_H} = \frac{7}{2}\ket{0^3} - \frac{3}{2}\sum_{x\neq 0}\ket{x},
 \]
@@ -328,42 +344,50 @@ For the matching dual lower bound, define $\ket{w}:=\ket{0^3}-\frac{1}{3}\sum_{x
 \]
 so $|\braket{w}{G_2}|^2=25/18$. To prove $F_0(w)\le 1$, let $\ket{\phi}\in\Stab_3$ have affine support $A\subseteq\F^3$ of size $S=2^j$ ($0\le j\le 3$). If $0^3\notin A$, then $|A|\le 4$ and $|\braket{\phi}{w}|\le \frac{1}{3}\sqrt{S}\le \frac{2}{3}<1$. If $0^3\in A$, normalize $q(0^3)=0$ and write $u+iv=\sum_{x\in A} i^{q(x)}=S\mu$. Since $\ket{w}=\frac{4}{3}\ket{0^3}-\frac{\sqrt{8}}{3}\ket{+^3}$,
 \[
-\braket{\phi}{w} = \frac{4}{3\sqrt{S}} - \frac{\sqrt{S}}{3}\mu = \frac{4 - (u+iv)}{3\sqrt{S}}.
+\braket{\phi}{w} = \frac{4}{3\sqrt{S}} - \frac{\sqrt{S}}{3}\overline{\mu} = \frac{4 - u + iv}{3\sqrt{S}}.
 \]
-Thus $|\braket{\phi}{w}|\le 1 \iff |4 - S\mu|\le 3\sqrt{S}$. Checking Lemma~\ref{lem:z4-gauss} across $j\in\{0,1,2,3\}$:
+Thus $|\braket{\phi}{w}|\le 1 \iff |4 - S\overline{\mu}|\le 3\sqrt{S}$. Checking Lemma~\ref{lem:z4-gauss} across $j\in\{0,1,2,3\}$:
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item $j=0$ ($S=1,\mu=1$): $|4-1|=3=3\sqrt{1}$ (attained by $\ket{0^3}$).
-\item $j=1$ ($S=2$): $\mu\in\{0,1,(1\pm i)/2\}$ gives $|4-S\mu|^2\in\{16,4,10\}\le 18=9\cdot 2$.
-\item $j=2$ ($S=4$): $\mu=0\Rightarrow 16\le 36$; $\mu=1\Rightarrow 0\le 36$; $\mu=(1\pm i)/2\Rightarrow |2\mp 2i|^2=8\le 36$; $r=2\Rightarrow |\mu|=1/2\Rightarrow |4-4\mu|\le 4+2=6=3\sqrt{4}$ (attained by $\mu=-1/2$, precisely the seven planes $\ket{s_H}$!).
-\item $j=3$ ($S=8$): $\mu=0\Rightarrow 16\le 72$; $\mu=1\Rightarrow 16\le 72$; $\mu=(1\pm i)/2\Rightarrow |4-4\mp 4i|^2=16\le 72$; $r\ge 2\Rightarrow |\mu|\le 1/2\Rightarrow |4-8\mu|\le 4+4=8 < 6\sqrt{2}=3\sqrt{8}$.
+\item $j=1$ ($S=2$): $\overline{\mu}\in\{0,1,(1\mp i)/2\}$ gives $|4-S\overline{\mu}|^2\in\{16,4,10\}$, with $\max\{16,4,10\}=16 < 18=9\cdot 2$.
+\item $j=2$ ($S=4$): $\mu=0\Rightarrow 16\le 36$; $\mu=1\Rightarrow 0\le 36$; $\overline{\mu}=(1\mp i)/2\Rightarrow |2\pm 2i|^2=8\le 36$; $r=2\Rightarrow |\mu|=1/2\Rightarrow |4-4\overline{\mu}|\le 4+2=6=3\sqrt{4}$ (attained at $\mu=-1/2$, precisely the seven planes $\ket{s_H}$).
+\item $j=3$ ($S=8$): $\mu=0\Rightarrow 16\le 72$; $\mu=1\Rightarrow 16\le 72$; $\overline{\mu}=(1\mp i)/2\Rightarrow |4-4\pm 4i|^2=16\le 72$; $r\ge 2\Rightarrow |\mu|\le 1/2\Rightarrow |4-8\overline{\mu}|\le 4+4=8 < 6\sqrt{2}=3\sqrt{8}$.
 \end{itemize}
-Hence $F_0(w)=1$ (also checked exhaustively across all $1+4+32+512=549$ normalized $\Z_4$-quadratic phase patterns in \texttt{verify.py}), proving $\xi(\ket{G_2})=25/18$.
+Hence $F_0(w)=1$ (also checked exhaustively in exact integer arithmetic across all $1+4+32+512=549$ normalized $\Z_4$-quadratic patterns in \texttt{verify.py}), proving $\xi(\ket{G_2})=25/18$.
 
-For~(2), direct evaluation confirms $\alpha+\beta=1$ and $\alpha i+\beta=e^{i\pi/6}$, with
+For~(2), direct evaluation confirms $\alpha+\beta=1$ and $\alpha+i\beta=e^{i\pi/6}$, with
 \[
 |\alpha|+|\beta| = \frac{|e^{i\pi/6}-i|+|1-e^{i\pi/6}|}{\sqrt{2}}
 = \frac{2\sin(\pi/6)+2\sin(\pi/12)}{\sqrt{2}}
 = \frac{1 + \frac{\sqrt{6}-\sqrt{2}}{2}}{\sqrt{2}} = \frac{\sqrt{2}+\sqrt{3}-1}{2}.
 \]
-Using $\cos(\pi/24)/\cos(\pi/8) = (\sqrt{2}+\sqrt{3}-1)/2$ (verified by squaring both sides: $\frac{1+\cos(\pi/12)}{1+\cos(\pi/4)}=\frac{1+(\sqrt{6}+\sqrt{2})/4}{1+\sqrt{2}/2}=\frac{4+\sqrt{6}+\sqrt{2}}{4+2\sqrt{2}}=\frac{3+\sqrt{6}-\sqrt{2}-\sqrt{3}}{2}=(\frac{\sqrt{2}+\sqrt{3}-1}{2})^2$) and the dual witness $\ket{\omega_R}=S\ket{T}/\cos(\pi/8)$ (with $|\braket{\omega_R}{R}|=\cos(\pi/24)/\cos(\pi/8)$), multiplicativity follows from Theorem~\ref{thm:alignment}(2).
+Using $\cos(\pi/24)/\cos(\pi/8) = (\sqrt{2}+\sqrt{3}-1)/2$ (verified by squaring both sides: $\frac{1+\cos(\pi/12)}{1+\cos(\pi/4)}=\frac{1+(\sqrt{6}+\sqrt{2})/4}{1+\sqrt{2}/2}=\frac{4+\sqrt{6}+\sqrt{2}}{4+2\sqrt{2}}=\frac{3+\sqrt{6}-\sqrt{2}-\sqrt{3}}{2}=(\frac{\sqrt{2}+\sqrt{3}-1}{2})^2$) and the dual witness $\ket{\omega_R}=S\ket{T}/\cos(\pi/8)$ (with $|\braket{\omega_R}{R}|=\cos(\pi/24)/\cos(\pi/8)$), multiplicativity follows from Theorem~\ref{thm:alignment}(2), and strict inequality against $\xi(\ket{T})^f$ holds for all $f\ge 1$ because $1.151613 < 1.171573$.
 
-For~(3), substituting $x_v=(1-\sigma_v)/2$ gives $(-1)^{x_u x_v}=e^{i\frac{\pi}{4}(1-\sigma_u-\sigma_v+\sigma_u\sigma_v)}$, $(-1)^{b_v x_v}=e^{i\frac{\pi}{2}b_v(1-\sigma_v)}$, and $\omega^{x_v}=e^{i\frac{\pi}{3}(1-\sigma_v)}$. Grouping vertex phases yields $e^{i\theta_0}\sum_\sigma \prod_v e^{i h_v \sigma_v}\prod_e e^{K_e \sigma_u\sigma_v}$ with $K_e=i\pi/4$. Expanding $e^{i h_v\sigma_v}=\cos h_v + i\sigma_v\sin h_v$ and noting that $\sum_\sigma (\prod_{v\in S}\sigma_v)e^{\sum_e K_e\sigma_u\sigma_v}=0$ whenever $|S|$ is odd (by global spin flip $\sigma\mapsto -\sigma$) yields~\eqref{eq:ising-sjoin}. For each even $S\subseteq V$ (having even intersection with each connected component), choosing an $S$-join $J\subseteq E$ in a spanning forest gives the high-temperature expansion
+For~(3), substituting $x_v=(1-\sigma_v)/2$ gives $(-1)^{x_u x_v}=e^{i\frac{\pi}{4}(1-\sigma_u-\sigma_v+\sigma_u\sigma_v)}$, $(-1)^{b_v x_v}=e^{i\frac{\pi}{2}b_v(1-\sigma_v)}$, and $\omega^{x_v}=e^{i\frac{\pi}{3}(1-\sigma_v)}$. Grouping vertex phases without reducing $h_v$ modulo $\pi$ gives
+\[
+\mathcal{Z}(G,b) = e^{i\theta_0}\sum_{\sigma\in\{\pm 1\}^V}\left(\prod_{v\in V} e^{i h_v \sigma_v}\right)\left(\prod_{e=\{u,v\}\in E} e^{K_e \sigma_u\sigma_v}\right)
+\]
+with $K_e=i\pi/4$. Expanding $e^{i h_v\sigma_v}=\cos h_v + i\sigma_v\sin h_v$ and observing that flipping all spins in any connected component $C$ negates $\prod_{v\in S}\sigma_v$ whenever $|S\cap C|$ is odd while leaving all edge couplings invariant forces $Z_S(G,K)=0$ unless $|S\cap C|$ is even for every component $C$, yielding~\eqref{eq:ising-sjoin}.
+
+For any such componentwise-even $S$, rooting a spanning forest $F$ of $G$ and propagating vertex parities bottom-up selects a unique forest subset $J\subseteq F$ whose odd-degree vertices are precisely $S$ (an $S$-join). Expanding $e^{K_e\sigma_u\sigma_v}=\cosh K_e + \sigma_u\sigma_v\sinh K_e$ and factoring out $\sinh K_e$ on $e\in J$ and $\cosh K_e$ on $e\notin J$ gives the exact high-temperature identity
 \[
 Z_S(G,K) = 2^{|V|}\left(\prod_{e\in J}\sinh K_e\right)\left(\prod_{e\notin J}\cosh K_e\right)\sum_{\substack{A\subseteq E\\\partial A = \emptyset}} \prod_{e\in A} w_e^{(J)},
 \]
-with $w_e^{(J)}=\coth K_e$ for $e\in J$ and $w_e^{(J)}=\tanh K_e$ for $e\notin J$. Replacing degree-$4$ vertices by pairs of degree-$3$ vertices connected by a weight-$1$ bridge, peeling leaves, and expanding each vertex into Fisher's planar terminal gadget~\cite{fisher66} equipped with a dual-spanning-tree Kasteleyn orientation~\cite{kasteleyn63} evaluates the even-subgraph polynomial as $\Pf(A(w^{(J)}))/\Pf(A(0))$ with zero square-root branch ambiguity in $O(|V|^3)$ time. Finally, for every vertex $v$ with odd degree $\deg(v)$, $h_v\equiv \pm\pi/12$ or $\pm 5\pi/12 \pmod{\pi/2}$, giving $|\cos h_v|+|\sin h_v|=\sqrt{1+\sin(\pi/6)}=\sqrt{3/2}$; for even degree, $h_v\equiv \pm\pi/6$ or $\pm\pi/3\pmod{\pi/2}$, giving $|\cos h_v|+|\sin h_v|=(1+\sqrt{3})/2$, establishing~\eqref{eq:fk-mass}.
+with $w_e^{(J)}=\coth K_e$ for $e\in J$ and $w_e^{(J)}=\tanh K_e$ for $e\notin J$ (since an edge set $B$ satisfies $\partial B = S$ iff $A:=B\triangle J$ has $\partial A=\emptyset$). To evaluate the even-subgraph polynomial as a planar dimer Pfaffian: (i) splitting each degree-$4$ vertex $u$ into two degree-$3$ vertices $u_A, u_B$ joined by a weight-$1$ bridge (partitioning the four cyclic incident edges into two adjacent pairs) preserves even subgraphs bijectively, because any even-degree choice on the four original edges fixes the parity on $u_A$ and $u_B$ identically, uniquely determining whether the bridge is included; (ii) iteratively deleting vertices of degree $\le 1$ cannot alter any even subgraph; (iii) expanding each remaining degree-$3$ vertex into Fisher's $6$-vertex planar terminal gadget (three outer port vertices attached by weight-$1$ spokes to a central weight-$1$ triangle) and each degree-$2$ vertex into a weight-$1$ internal edge sets up a weight-preserving bijection between even subgraphs $A$ and perfect matchings of the expanded planar graph (each degree-$3$ gadget has a unique internal matching when $0$ external edges enter, and a unique internal matching matching the remaining port to the central triangle when $2$ external edges enter)~\cite{fisher66}. Equipping this planar dimer graph with a Kasteleyn orientation~\cite{kasteleyn63} yields $\Pf(A(w^{(J)}))=\pm\sum_{\partial A=\emptyset}\prod_{e\in A} w_e^{(J)}$. Evaluating at $w\equiv 0$ leaves only the unique empty-subgraph dimer cover of weight $1$, so $\Pf(A(0))=\pm 1\neq 0$ captures the exact global sign, giving $\sum_{\partial A=\emptyset}\prod_{e\in A} w_e^{(J)} = \Pf(A(w^{(J)}))/\Pf(A(0))$ with zero branch ambiguity in $O(f^3)$ arithmetic operations.
+
+Finally, for every vertex $v$ with odd degree $\deg(v)$, $h_v\equiv \pm\pi/12$ or $\pm 5\pi/12 \pmod{\pi/2}$, giving $a_v+b'_v:=|\cos h_v|+|\sin h_v|=\sqrt{1+\sin(\pi/6)}=\sqrt{3/2}$; for even degree, $h_v\equiv \pm\pi/6$ or $\pm\pi/3\pmod{\pi/2}$, giving $a_v+b'_v=(1+\sqrt{3})/2$, establishing~\eqref{eq:fk-mass}. Expanding $\frac{1}{2}[\prod_v(a_v+b'_v)+\prod_v(a_v-b'_v)]$ cancels all odd-cardinality terms and retains every even-cardinality subset, proving~\eqref{eq:fk-even}; since $|a_v-b'_v|\in\{1/\sqrt{2},(\sqrt{3}-1)/2\}\subset(0,1)$, the second product decays exponentially while $M_{\mathrm{FK}}(G,b)\ge (\sqrt{3/2})^f$ grows exponentially.
 \end{proof}
 
-\begin{remark}[Numerical cross-checks on $12$-pulse planar gadgets and degree-$4$ grids]
-In \texttt{verify.py}, both the exact $\Z[i]$ Gauss-sum engine (\texttt{Alg R-Clif}) and the zero-ambiguity Fisher--Kasteleyn solver (\texttt{Alg FK-Join}) match the exact acceptance probabilities $3549/4096$ and $3/4096$ of the $12$-pulse planar subcubic period-$3$ gadgets to $<10^{-12}$, and \texttt{Alg FK-Join} matches brute-force summation on a degree-$4$ irrational $3\times 3$ planar Ising grid to $1.77\times 10^{-15}$ relative error.
+\begin{remark}[{Exact $\Z[\omega]$ gadget checks and scale-adaptive numerical cross-checks}]
+In \texttt{verify.py}, the two $12$-pulse planar subcubic period-$3$ gadgets (each having $12$ $J$-pulses and $f=10$ free phase variables) are certified directly in exact $\Z[\omega]$ arithmetic to have phase-sum coefficients $(-29,-9,38)$ and $(1,-1,0)$ and exact acceptance probabilities $3549/4096$ and $3/4096$, respectively; both the $\Z[i]$ Gauss-sum engine (\texttt{Alg R-Clif}) and our scale-adaptive straight-line planar Fisher--Kasteleyn solver (\texttt{Alg FK-Join}, scaling vertex-splitting and terminal offsets to local/global minimum edge lengths) match these exact probabilities to within the assertion tolerance $10^{-12}$. On a degree-$4$ non-Clifford complex-coupling $3\times 3$ planar Ising grid across four correlation subsets and five coordinate rescalings ($1.0, 0.1, 0.05, 0.01, 0.001$), \texttt{Alg FK-Join} matches $2^9$ brute-force summation with observed maximum scale-protected discrepancy $|z_{\mathrm{pf}}-z_{\mathrm{bf}}|/\max(1,|z_{\mathrm{bf}}|)=1.77\times 10^{-15}$ (assertion threshold $10^{-13}$).
 \end{remark}
 
 \section{Scope, Prior-Work Attribution, and Non-Claims}
 
 \begin{enumerate}\setlength{\itemsep}{2pt}
-\item \textbf{Attribution of prior results.} The definition and convex duality of stabilizer extent, the stabilizer-alignment multiplicativity theorem (Theorem~5), the three-qubit multiplicativity proposition (Proposition~1), the exact values $\xi(\ket{T})=\sec^2(\pi/8)$ and $\xi(\ket{\mathrm{CCZ}})=16/9$, and the general single-qubit equatorial extent formula are due to Bravyi et~al.~\cite{bbccgh19}. Non-multiplicativity of stabilizer extent for general high-qubit states is due to Heimendahl et~al.~\cite{hmvg21}. The unitary and projective $3$-design property of multiqubit Clifford and stabilizer sets is due to Webb~\cite{webb16} and Zhu~\cite{zhu17}. Planar dimer Pfaffians and planar Ising-to-dimer terminal reductions are due to Kasteleyn~\cite{kasteleyn63} and Fisher~\cite{fisher66}.
-\item \textbf{New contributions of this paper.} The closed-form evaluation $\xi(\ket{\psi_k})=(1+2^{1-k/2})^2$ for all $k\ge 4$ (Theorem~\ref{thm:ckz-extent}), the universal $\|\omega\|^2\le 2\sqrt{2}$ stabilizer-alignment norm criterion and resulting mixed-family multiplicativity across arbitrary qubit counts $k_i\ge 4$ and stars (Theorem~\ref{thm:alignment}), the explicit pure-real $8$-term $\F$-quadratic $\mathrm{CCZ}$ identity and exact $\xi(\ket{\Psi_k})=2$ proof for all $k\ge 2$ one-shared-wire $\mathrm{CCZ}$ stars with unified slice-plus-$\mathrm{CCZ}$ bounds (Theorem~\ref{thm:ccz-stars}), and the exact evaluation $\xi(\ket{G_2})=25/18$ together with the complementary period-$3$ Clifford-extent vs.\ Fisher--Kasteleyn $S$-join barrier (Theorem~\ref{thm:grover-period3}).
-\item \textbf{Explicit non-claims.} Nothing in this paper asserts general stabilizer-extent multiplicativity for arbitrary magic states (false by~\cite{hmvg21}). Resource-state extent bounds price stabilizer decompositions of states and gate-injection gadgets (whose circuit implementation also requires pricing adaptive correction operations) and do not constitute unconditional classical circuit lower bounds. Ordinary $\mathrm{BPP}$ versus $\mathrm{BQP}$ remains strictly open. This is an informal AI-assisted mathematical preprint accompanied by executable Python checks (\texttt{verify.py}); it has not been formalized in Lean and has not undergone external human peer review.
+\item \textbf{Attribution of prior results.} The definition and convex duality of stabilizer extent, the stabilizer-alignment multiplicativity theorem (Theorem~5), the norm-based alignment criterion $F_0(\hat{\omega})\ge 1/4$ (Section~6.3, Lemma~11 and Corollary~4), the three-qubit multiplicativity proposition (Proposition~1), the exact values $\xi(\ket{T})=\sec^2(\pi/8)$ and $\xi(\ket{\mathrm{CCZ}})=16/9$, the $8$-term $\mathrm{CCZ}$ orbit decomposition (Section~5.3, eqs.~(107)--(108)), and the general single-qubit equatorial extent formula are due to Bravyi et~al.~\cite{bbccgh19}. Non-multiplicativity of stabilizer extent for general high-qubit systems is due to Heimendahl et~al.~\cite{hmvg21}. The quadratic affine-support representation of stabilizer states is due to Dehaene and De~Moor~\cite{ddm03}. The projective $3$-design property of qubit stabilizer states and unitary $3$-design property of multiqubit Clifford groups are due to Kueng and Gross~\cite{kg15}, Webb~\cite{webb16}, and Zhu~\cite{zhu17}. Planar dimer Pfaffians and planar Ising-to-dimer terminal reductions are due to Kasteleyn~\cite{kasteleyn63} and Fisher~\cite{fisher66}.
+\item \textbf{New contributions of this paper.} The closed-form extent evaluation $\xi(\ket{\psi_k})=(1+2^{1-k/2})^2$ for all $k\ge 4$ via an optimal dual witness distinct from $\ket{\psi_k}$ (Theorem~\ref{thm:ckz-extent}); the application of stabilizer-aligned optimal dual witnesses (together with a self-contained $j\in\{1,2\}$ $3$-design proof at $\|\omega\|^2\le 2\sqrt{2}$) to certify mixed-width multiplicativity across arbitrary products of all five resource families (Theorem~\ref{thm:alignment}); exact overlapping $\mathrm{CCZ}$-star compression ($\xi(\ket{\Phi^{(2)}_k})=16/9$ and $\xi(\ket{\Psi_k})=2$ for all $k\ge 2$), exact integer verification of uniqueness of the eight pure-real $\mathrm{CCZ}$ fidelity maximizers, and the rank-sensitive slice-plus-$\mathrm{CCZ}$ stabilizer-overlap estimator (Theorem~\ref{thm:ccz-stars}); and the exact evaluation $\xi(\ket{G_2})=25/18$ together with the planar period-$3$ Ising $S$-join conversion and exact connected even-subset coefficient-mass analysis (Theorem~\ref{thm:grover-period3}).
+\item \textbf{Explicit non-claims.} Nothing in this paper asserts general stabilizer-extent multiplicativity for arbitrary magic states (false by~\cite{hmvg21}). Resource-state extent bounds and magnetic-field expansion masses price those specific decomposition schemes (and gate-injection gadgets also require pricing adaptive corrections); they do not constitute unconditional classical circuit or simulation lower bounds. Ordinary $\mathrm{BPP}$ versus $\mathrm{BQP}$ remains strictly open. This is an informal AI-assisted mathematical preprint accompanied by executable Python checks (\texttt{verify.py}); it has not been formalized in Lean and has not undergone external human peer review.
 \end{enumerate}
 
 \begin{thebibliography}{9}
@@ -375,7 +399,7 @@ Quantum \textbf{3} (2019), 181, \href{https://arxiv.org/abs/1808.00128}{arXiv:18
 
 \bibitem{ddm03}
 J.~Dehaene and B.~De~Moor,
-\emph{Clifford group, stabilizer states, and linear and quadratic operations over $\mathrm{GF}(2)$},
+\emph{The Clifford group, stabilizer states, and linear and quadratic operations over $\mathrm{GF}(2)$},
 Phys.\ Rev.\ A \textbf{68} (2003), 042318, \href{https://arxiv.org/abs/quant-ph/0304125}{arXiv:quant-ph/0304125}.
 
 \bibitem{fisher66}
@@ -392,6 +416,11 @@ Quantum \textbf{5} (2021), 400, \href{https://arxiv.org/abs/2007.04363}{arXiv:20
 P.~W.~Kasteleyn,
 \emph{Dimer statistics and phase transitions},
 J.\ Math.\ Phys.\ \textbf{4} (1963), no.~2, 287--293.
+
+\bibitem{kg15}
+R.~Kueng and D.~Gross,
+\emph{Qubit stabilizer states are complex projective $3$-designs},
+\href{https://arxiv.org/abs/1510.02767}{arXiv:1510.02767} (2015).
 
 \bibitem{webb16}
 Z.~Webb,

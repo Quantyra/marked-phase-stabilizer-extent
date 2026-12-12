@@ -7,36 +7,44 @@ Pure Python 3 standard library only (zero external packages).
 Run with:
     python -B -W error verify.py
 
-Checks performed:
-  1. Theorem 1 (Exact stabilizer extent xi(|psi_k>) = (1 + 2^{1-k/2})^2 for all k >= 4):
-       - Exact 2-term primal identity |psi_k> = |+^k> - 2^{1-k/2}|0^k> (k = 4, 5, 6, 8, 10)
-       - Exhaustive exact integer Z_4 dual-witness verification over all 16,933 normalized
-         quadratic phase patterns on F_2^j (j = 0..4) for k = 4 (CCCZ): (u - 4)^2 + v^2 <= 9 * 2^j
-       - Exact algebraic verification of all four Gauss-sum rank regimes (r = 0, r = 1, r >= 2, mu = 0)
-  2. Theorem 2 (Universal norm-based stabilizer-alignment criterion & mixed multiplicativity):
-       - Exact rational verification that Stab_1 (6 states) and Stab_2 (60 states) are exact
-         complex projective 3-designs: E[|phi><phi|^{otimes 3}] = P_{Sym^3} / C(d + 2, 3)
-       - Exact norm bounds ||omega||^2 <= 2*sqrt(2) across all five resource families
-         (|psi_k> for k >= 4, |CCZ>, |Psi_k> for k >= 2, |G_2>, |R> and |T>)
-  3. Theorem 3 (Pure-real 8-term CCZ identity, exact overlapping CCZ-star extent xi(|Psi_k>) = 2,
-     and unified `Alg Slice-CCZ` on a connected 60-variable 54-CCZ non-planar circuit):
-       - Exhaustive verification over all 512 diagonal Z_4 quadratic phase states on 3 qubits
-         confirming max |<s|CCZ>| = 3/4 achieved by exactly 8 pure-real F_2-quadratic states
-       - Exact pointwise 8/8 verification of the 8-term pure-real F_2-quadratic CCZ identity
-       - Exact 2-shared-wire Clifford equivalence (xi = 16/9 for all k)
-       - Exhaustive verification over ALL 1,024 symmetric 4x4 F_2 matrices M_0 (including
-         arbitrary mod-2 diagonal D from odd Z_4 linear terms) that rk(M_0) + rk(M_0 + B_4) >= 4
-         and (2^{-r0/2} + 2^{-r1/2})/2 <= 5/8 < 1/sqrt(2), certifying exact xi(|Psi_2>) = 2
-       - Exact O(d^3) Z[i] quadratic Gauss-sum engine verified against 2^8 brute force (0 integer error)
-       - Live 60-variable connected non-planar 54-CCZ (378-T equivalent) `Alg Slice-CCZ` check
-  4. Theorem 4 (Exact 2-step 3-qubit Grover output extent xi(|G_2>) = 25/18, and complementary
-     period-3 Clifford extent vs. zero-ambiguity planar Fisher-Kasteleyn S-join Pfaffian barriers):
-       - Exact 8-term primal decomposition and exhaustive 549-pattern exact integer Z_4 dual check
-         for |G_2> = (11|0^3> - sum_{x!=0}|x>)/sqrt(128), certifying exact xi(|G_2>) = 25/18
-       - Exact primal-dual period-3 extent xi(|R>) = (cos(pi/24)/cos(pi/8))^2 = ((sqrt(2)+sqrt(3)-1)/2)^2
-       - Exact verification of both `Alg R-Clif` and zero-ambiguity planar Fisher-Kasteleyn S-join
-         Pfaffian solver `Alg FK-Join` on the 12-J planar subcubic gadgets (3549/4096 vs 3/4096),
-         plus exact brute-force cross-check of `Alg FK-Join` on a degree-4 non-Clifford 3x3 planar grid.
+Checks performed (categorized by arithmetic exactness):
+
+1. Exact integer, rational (Fraction), and Z[omega] algebraic checks:
+   - Lemma 1: Exhaustive check over all 16,933 normalized Z_4-quadratic phase patterns on
+     F_2^j (j = 0..4), computing r = rank_{F_2}(Q + diag(L mod 2)) and certifying
+     |mu|^2 in {0, 2^{-r}}, rank-0 mu in {0, 1}, and rank-1 mu in {0, (1+-i)/2}.
+   - Theorem 1: Exhaustive exact integer dual check (u - 4)^2 + v^2 <= 9 * 2^j over all
+     16,933 patterns at k = 4 (confirming equality counts: j=0 -> 1, j=2 -> 1, j=4 -> 36),
+     plus exact Fraction primal/dual identities for even k in {4, 6, 8, 10} and exact
+     Q(sqrt(2)) verification for k = 5.
+   - Theorem 2: Exact rational entry-by-entry 3-design verification of
+     E[|phi><phi|^{otimes 3}] = P_{Sym^3} / C(d + 2, 3) on Stab_1 (6 states, 64 entries)
+     and Stab_2 (60 states, 4,096 entries), plus exact norm checks ||omega||^2 <= 8/3 < 2*sqrt(2) < 4.
+   - Theorem 3(1-3): Exact integer check over all 512 diagonal Z_4-quadratic 3-qubit states
+     proving max |<s|CCZ>|^2 = 36/64 = (3/4)^2 is achieved by exactly 8 states, all pure-real
+     (even linear coefficients); exact pointwise 8/8 check of the Bravyi et al. pure-real CCZ
+     polynomial expansion; exact F_2^n bijection check of 2-shared-wire Clifford equivalence
+     for k = 1..4; exhaustive check over all 1,024 symmetric 4x4 F_2 matrices M_0 proving
+     rk(M_0) + rk(M_0 + B_4) >= 4 (giving max full-support bound 5/8 < 1/sqrt(2)); exact
+     integer check of the O(n^3) Z[i] Gauss-sum evaluator against 2^8 brute force on 20 random graphs.
+   - Theorem 4(1,3): Exact integer path-sum evaluation of 2-step 3-qubit Grover for all 8
+     readouts ((-16, ..., -16, 176)), exact Fraction primal/dual check of xi(|G_2>) = 25/18,
+     exhaustive 549-pattern exact integer dual check (4 - u)^2 + v^2 <= 9 * 2^j; exact Z[omega]
+     evaluation of both 12-pulse (f = 10 free variables) planar subcubic period-3 gadgets
+     yielding exact probabilities 3549/4096 (PLUS) and 3/4096 (MINUS).
+
+2. Double-precision floating-point cross-checks:
+   - Vector-level checks of |psi_k> and |omega_k> for k = 4, 5, 6, 8; period-3 identities
+     xi(|R>) = (cos(pi/24)/cos(pi/8))^2 = ((sqrt(2)+sqrt(3)-1)/2)^2 < xi(|T>);
+   - Cross-check of `Alg R-Clif` and scale-adaptive `PlanarFisherKasteleyn` (`Alg FK-Join`)
+     against the exact Z[omega] gadget probabilities (tolerance < 1e-12);
+   - Cross-check of `Alg FK-Join` against 2^9 brute force on a degree-4 non-Clifford
+     complex-coupling 3x3 planar grid across 4 correlation subsets and 5 coordinate scales
+     (1.0, 0.1, 0.05, 0.01, 0.001) using scale-protected error |z_pf - z_bf|/max(1, |z_bf|).
+
+3. Seeded empirical Monte Carlo benchmark:
+   - `Alg Slice-CCZ` on a connected 60-variable, 54-cubic-term scaled cubic exponential sum
+     (fixed RNG seed 20261212, 1,024 draws; graph connectivity verified via BFS).
 """
 
 import cmath
@@ -51,20 +59,41 @@ OMEGA = cmath.exp(2j * math.pi / 3.0)
 
 
 # =============================================================================
-# PART 1: EXACT Z_4 QUADRATIC PHASE ENUMERATION & EXACT O(n^3) Z[i] GAUSS SUMS
+# PART 1: EXACT Z_4 QUADRATIC PHASE ENUMERATION, F_2 RANK, & O(n^3) Z[i] SUMS
 # =============================================================================
 
-def enumerate_z4_quadratic_sums_containing_zero(j):
+def f2_rank(rows, n):
+    """Exact Gaussian elimination rank over F_2 for an n x n bitmask matrix."""
+    R = rows[:]
+    rk = 0
+    for col in range(n):
+        piv = -1
+        for r in range(rk, n):
+            if (R[r] >> col) & 1:
+                piv = r
+                break
+        if piv == -1:
+            continue
+        R[rk], R[piv] = R[piv], R[rk]
+        for r in range(n):
+            if r != rk and ((R[r] >> col) & 1):
+                R[r] ^= R[rk]
+        rk += 1
+    return rk
+
+
+def enumerate_z4_quadratic_sums_with_rank(j):
     """
     Enumerates all 2^{j(j-1)/2} * 4^j normalized quadratic Z_4 phase patterns on F_2^j
-    with phi(0) = 0:
-        phi(x) = sum_{a < b} 2 * B_{ab} x_a x_b + sum_a L_a x_a  (mod 4),
-    where B_{ab} in {0, 1} and L_a in {0, 1, 2, 3}.
-    Returns exact integer pairs (u, v) = sum_{x in F_2^j} i^{phi(x)}.
+    with q(0) = 0:
+        q(y) = sum_a L_a y_a + 2 * sum_{a < b} Q_{ab} y_a y_b  (mod 4),
+    where Q_{ab} in {0, 1} and L_a in {0, 1, 2, 3}.
+    Returns list of (u, v, r) where u + i*v = sum_{y in F_2^j} i^{q(y)} and
+    r = rank_{F_2}(Q + diag(L mod 2)).
     Counts: j=0 -> 1, j=1 -> 4, j=2 -> 32, j=3 -> 512, j=4 -> 16,384 (total 16,933).
     """
     if j == 0:
-        return [(1, 0)]
+        return [(1, 0, 0)]
     pairs = [(a, b) for a in range(j) for b in range(a + 1, j)]
     n_pairs = len(pairs)
     M = 1 << j
@@ -75,13 +104,19 @@ def enumerate_z4_quadratic_sums_containing_zero(j):
     out = []
     for b_mask in range(1 << n_pairs):
         q_mod4 = [0] * M
+        q_rows = [0] * j
         for idx in range(n_pairs):
             if (b_mask >> idx) & 1:
+                a, b = pairs[idx]
+                q_rows[a] |= (1 << b)
+                q_rows[b] |= (1 << a)
                 for x in range(M):
                     if pair_masks[x][idx]:
                         q_mod4[x] ^= 2
         for l_code in range(1 << (2 * j)):
             L = [(l_code >> (2 * a)) & 3 for a in range(j)]
+            m_rows = [q_rows[a] | ((L[a] & 1) << a) for a in range(j)]
+            rk = f2_rank(m_rows, j)
             u = 0
             v = 0
             for x in range(M):
@@ -93,7 +128,7 @@ def enumerate_z4_quadratic_sums_containing_zero(j):
                 ph &= 3
                 u += iu[ph]
                 v += iv[ph]
-            out.append((u, v))
+            out.append((u, v, rk))
     return out
 
 
@@ -303,10 +338,10 @@ def eval_quad_real_f2(d, const_bit, lin_mask, edges):
 
 def verify_exact_3design_stab1_and_stab2():
     """
-    Constructs all 6 one-qubit and all 60 two-qubit stabilizer states in exact scaled Z[i]
+    Constructs all 6 one-qubit and all 60 two-qubit stabilizer rays in exact scaled Z[i]
     coordinates (v_int, norm_sq_int) and verifies the exact complex projective 3-design identity:
         (1/|S|) sum_{phi in S} (|phi><phi|)^{otimes 3} === P_{Sym^3(C^d)} / C(d + 2, 3)
-    entry-by-entry in exact rational arithmetic (Fraction)!
+    entry-by-entry in exact rational arithmetic (Fraction).
     """
     def gi_mul(a, b):
         return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
@@ -314,37 +349,23 @@ def verify_exact_3design_stab1_and_stab2():
     def gi_conj(a):
         return (a[0], -a[1])
 
-    def gi_add(a, b):
-        return (a[0] + b[0], a[1] + b[1])
-
     def check_3design(d, states_int_norm):
-        """
-        states_int_norm: list of (vec_of_Z[i]_pairs, norm_sq_int).
-        Verifies for every triple-index pair ((i1,i2,i3), (j1,j2,j3)) in {0..d-1}^3 x {0..d-1}^3:
-          avg |phi><phi|^{otimes 3}_{I, J} === (1 / (6 * C(d+2, 3))) * (# perms of I equal to J)!
-        """
         N_st = len(states_int_norm)
         denom_sym = 6 * math.comb(d + 2, 3)
-        # Precompute normalized 3-tensor components as exact rational pairs (re, im) is slow;
-        # group by exact norm_sq (only 1 or 2 values!) so we accumulate integer sums!
         by_nsq = {}
         for vec, nsq in states_int_norm:
             by_nsq.setdefault(nsq, []).append(vec)
-        # Check ALL d^6 entries (for d=2: 64 entries; for d=4: 4096 entries — super fast!)
-        # Actually by symmetry of Sym^3, checking ALL ordered triples I and J takes < 0.4 s for d=4!
         triples = list(product(range(d), repeat=3))
-        # Precompute v_I = v[i0]*v[i1]*v[i2] for each state
         pre = {}
         for nsq, vlist in by_nsq.items():
             pre[nsq] = []
             for vec in vlist:
                 tvec = [gi_mul(gi_mul(vec[a], vec[b]), vec[c]) for a, b, c in triples]
                 pre[nsq].append(tvec)
-        # Count permutation multiplicity for (I, J)
+
         def perm_mult(I, J):
             if sorted(I) != sorted(J):
                 return 0
-            # Number of permutations pi in S_3 with (I[pi(0)], I[pi(1)], I[pi(2)]) == J
             a, b, c = I
             cnt = 0
             for p in ((a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)):
@@ -371,7 +392,6 @@ def verify_exact_3design_stab1_and_stab2():
                 assert tot_re == target and tot_im == 0, f"3-design mismatch at d={d}, {I},{J}"
         return N_st
 
-    # 1. Exact 6 one-qubit stabilizer states in Z[i] (norm_sq in {1, 2}):
     stab1 = [
         ([(1, 0), (0, 0)], 1),
         ([(0, 0), (1, 0)], 1),
@@ -382,28 +402,14 @@ def verify_exact_3design_stab1_and_stab2():
     ]
     n1 = check_3design(2, stab1)
 
-    # 2. Exact 60 two-qubit stabilizer states in Z[i] (norm_sq in {1, 2, 4}):
-    #    - 36 product states: stab1 x stab1
-    #    - 24 entangled states: support on all 4 basis states with CZ + local Cliffords?
-    #      Wait: classify by affine support size on F_2^2!
-    #        * |A| = 1 (4 states): |00>,|01>,|10>,|11> (already in product!)
-    #        * |A| = 2 (6 affine lines x 4 phases = 24 states):
-    #            4 lines parallel to axes -> 16 product states;
-    #            2 diagonal lines {00,11} and {01,10} x 4 phases {1,-1,i,-i} -> 8 Bell states!
-    #        * |A| = 4 (full support, 2^1 quad * 4^2 linear = 32 states):
-    #            16 with Q = 0 (product!) + 16 with Q = x_0 x_1 (entangled CZ graph states!)
-    #      Total = 36 + 8 + 16 = 60!
     stab2 = []
-    # 36 product states
     for (v1, n1s) in stab1:
         for (v2, n2s) in stab1:
             vec = [gi_mul(v1[x >> 1], v2[x & 1]) for x in range(4)]
             stab2.append((vec, n1s * n2s))
-    # 8 Bell states on {00, 11} and {01, 10}
     for ph in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         stab2.append(([(1, 0), (0, 0), (0, 0), ph], 2))
         stab2.append(([(0, 0), (1, 0), ph, (0, 0)], 2))
-    # 16 full-support entangled states: i^{L0*x0 + L1*x1 + 2*x0*x1}
     ipows = ((1, 0), (0, 1), (-1, 0), (0, -1))
     for L0 in range(4):
         for L1 in range(4):
@@ -415,9 +421,10 @@ def verify_exact_3design_stab1_and_stab2():
 
 
 # =============================================================================
-# PART 3: PURE-REAL 8-TERM CCZ IDENTITY, STAR RANK AUDIT, & 54-CCZ SLICE SOLVER
+# PART 3: PURE-REAL 8-TERM CCZ EXPANSION, STAR RANK AUDIT, & SCALED 60-VAR BENCHMARK
 # =============================================================================
 
+# Explicit F_2-quadratic polynomial expansion of Bravyi et al. (2019, eqs. 107-108):
 CCZ_8_REAL_QUADS = [
     (0, (0, 0, 0), ()),
     (0, (0, 0, 0), ((1, 2),)),
@@ -435,12 +442,6 @@ def compile_grover_2step_3q_cubic(target=7, readout=7):
     Compiles the exact 2-step 3-qubit Grover path sum (d = 12 variables, 4 disjoint CCZ triples,
     normalization 2^{-15/2}) for target in {0..7}, readout in {0..7}:
       |psi_2> = (D O)^2 |+^3>, where O = C^2Z (marking target), D = H^3 (-C^2Z_0) H^3.
-    Path-sum variables:
-      x^(0) in F_2^3 (vars 0..2): before O_1
-      x^(1) in F_2^3 (vars 3..5): inside D_1 (after H^3, before C^2Z_0)
-      x^(2) in F_2^3 (vars 6..8): before O_2
-      x^(3) in F_2^3 (vars 9..11): inside D_2 (after H^3, before C^2Z_0)
-    Final H^3 evaluated at readout bitstring r adds linear phase r . x^(3).
     """
     d = 12
     const = 0
@@ -453,10 +454,8 @@ def compile_grover_2step_3q_cubic(target=7, readout=7):
         edges.symmetric_difference_update([e])
 
     def add_shifted_ccz(vs, target_mask):
-        """Adds (-1)^{prod_{j=0}^2 (x_{vs[j]} ^ flip_j)} where flip_j = 1 - target_bit_j."""
         nonlocal const, lin
         flips = [1 ^ ((target_mask >> j) & 1) for j in range(3)]
-        # Expand prod_{j=0}^2 (x_j + f_j) over F_2:
         f0, f1, f2 = flips
         if f0 & f1 & f2:
             const ^= 1
@@ -474,27 +473,23 @@ def compile_grover_2step_3q_cubic(target=7, readout=7):
             add_quad_edge(vs[1], vs[2])
         triples.append((vs[0], vs[1], vs[2]))
 
-    # Step 1: O_1 on (0,1,2) marking target, H^3 coupling (0..2)-(3..5), D_1 = -C^2Z_0 on (3,4,5)
     add_shifted_ccz((0, 1, 2), target)
     for j in range(3):
         add_quad_edge(j, 3 + j)
-    const ^= 1  # minus sign in D_1 = 2|+><+| - I = -H^3 (I - 2|0><0|) H^3
+    const ^= 1
     add_shifted_ccz((3, 4, 5), 0)
     for j in range(3):
         add_quad_edge(3 + j, 6 + j)
 
-    # Step 2: O_2 on (6,7,8) marking target, H^3 coupling (6..8)-(9..11), D_2 = -C^2Z_0 on (9,10,11)
     add_shifted_ccz((6, 7, 8), target)
     for j in range(3):
         add_quad_edge(6 + j, 9 + j)
     const ^= 1
     add_shifted_ccz((9, 10, 11), 0)
-    # Final H^3 evaluated at readout
     for j in range(3):
         if (readout >> j) & 1:
             lin ^= (1 << (9 + j))
 
-    # Normalization: |+^3> gives 2^{-3/2}, four H^3 layers give 4 * (-3/2) = -6 -> total h_norm = 15 (2^{-15/2})
     return d, 15, const, lin, sorted(edges), triples
 
 
@@ -512,33 +507,13 @@ def eval_cubic_bruteforce_12(const, lin, edges, triples):
 
 def verify_all_symmetric_4x4_f2_star_bound():
     """
-    Exhaustively checks ALL 2^{10} = 1,024 symmetric 4x4 matrices M_0 = Q + diag(L mod 2) over F_2
-    (covering EVERY possible Z_4-quadratic phase on 4 variables, including odd linear terms!):
-      Verifies rk(M_0) + rk(M_0 + B_4) >= 4 and (2^{-r0/2} + 2^{-r1/2})/2 <= 5/8 < 1/sqrt(2)!
+    Exhaustively checks ALL 2^{10} = 1,024 symmetric 4x4 matrices M_0 = Q + diag(L mod 2) over F_2:
+      Verifies rk(M_0) + rk(M_0 + B_4) >= 4 and (2^{-r0/2} + 2^{-r1/2})/2 <= 5/8 < 1/sqrt(2).
     """
-    def f2_rank_4(rows):
-        R = rows[:]
-        rk = 0
-        for col in range(4):
-            piv = -1
-            for r in range(rk, 4):
-                if (R[r] >> col) & 1:
-                    piv = r
-                    break
-            if piv == -1:
-                continue
-            R[rk], R[piv] = R[piv], R[rk]
-            for r in range(4):
-                if r != rk and ((R[r] >> col) & 1):
-                    R[r] ^= R[rk]
-            rk += 1
-        return rk
-
     bent4 = [1 << 1, 1 << 0, 1 << 3, 1 << 2]
     max_ov = 0.0
     min_rsum = 99
     for mask in range(1 << 10):
-        # 4 diagonal bits + 6 strict upper-triangular bits -> all 1,024 symmetric 4x4 matrices over F_2
         M = [0, 0, 0, 0]
         idx = 0
         for i in range(4):
@@ -550,8 +525,8 @@ def verify_all_symmetric_4x4_f2_star_bound():
                     M[i] |= (1 << j)
                     M[j] |= (1 << i)
                 idx += 1
-        r0 = f2_rank_4(M)
-        r1 = f2_rank_4([M[i] ^ bent4[i] for i in range(4)])
+        r0 = f2_rank(M, 4)
+        r1 = f2_rank([M[i] ^ bent4[i] for i in range(4)], 4)
         min_rsum = min(min_rsum, r0 + r1)
         ov = 0.5 * (2.0 ** (-0.5 * r0) + 2.0 ** (-0.5 * r1))
         if ov > max_ov:
@@ -561,7 +536,7 @@ def verify_all_symmetric_4x4_f2_star_bound():
 
 
 # =============================================================================
-# PART 4: ZERO-AMBIGUITY PLANAR FISHER-KASTELEYN PFAFFIAN S-JOIN SOLVER
+# PART 4: SCALE-ADAPTIVE PLANAR FISHER-KASTELEYN PFAFFIAN S-JOIN SOLVER
 # =============================================================================
 
 def pfaffian_complex(mat):
@@ -607,7 +582,12 @@ def pfaffian_complex(mat):
 
 
 class PlanarFisherKasteleyn:
-    """Zero-sign-ambiguity Fisher-Kasteleyn Pfaffian S-join solver for planar graphs of max degree <= 4."""
+    """
+    Scale-adaptive Fisher-Kasteleyn Pfaffian S-join solver for straight-line planar
+    embeddings of simple graphs with maximum degree <= 4 and positive edge lengths.
+    Local splitting and Fisher terminal offsets are scaled relative to local/global
+    minimum edge lengths so uniform coordinate rescalings preserve the rotation system.
+    """
     def __init__(self, coords, edges):
         self.orig_n = len(coords)
         self.orig_edges = [tuple(e) for e in edges]
@@ -632,6 +612,9 @@ class PlanarFisherKasteleyn:
                     port_to_h[(u, eid)] = hu
             elif deg == 4:
                 (n0, e0), (n1, e1), (n2, e2), (n3, e3) = adj[u]
+                local_min = min(math.hypot(coords[nb][0] - ux, coords[nb][1] - uy) for nb, _ in adj[u])
+                assert local_min > 0.0, "Degenerate zero-length edge in planar embedding"
+                split_off = 0.08 * local_min
 
                 def uvec(nb):
                     dx, dy = coords[nb][0] - ux, coords[nb][1] - uy
@@ -645,8 +628,8 @@ class PlanarFisherKasteleyn:
                 def norm_off(dv, fallback):
                     L = math.hypot(dv[0], dv[1])
                     if L < 1e-9:
-                        return fallback[0] * 0.08, fallback[1] * 0.08
-                    return dv[0] / L * 0.08, dv[1] / L * 0.08
+                        return fallback[0] * split_off, fallback[1] * split_off
+                    return dv[0] / L * split_off, dv[1] / L * split_off
 
                 offA = norm_off(dA, (u0[0], u0[1]))
                 offB = norm_off(dB, (-offA[0], -offA[1]))
@@ -686,10 +669,18 @@ class PlanarFisherKasteleyn:
             vx, vy = h_coords[v]
             h_adj[v].sort(key=lambda item: math.atan2(h_coords[item[0]][1] - vy, h_coords[item[0]][0] - vx))
 
+        h_min_len = min(
+            math.hypot(h_coords[h_edges[idx][0]][0] - h_coords[h_edges[idx][1]][0],
+                       h_coords[h_edges[idx][0]][1] - h_coords[h_edges[idx][1]][1])
+            for idx in active_e
+        )
+        assert h_min_len > 0.0
+        r_outer = 0.15 * h_min_len
+        r_inner = 0.06 * h_min_len
+
         self.f_coords = []
         self.f_edges = []
         port_node = {}
-        r_outer, r_inner = 0.025, 0.010
         for v in sorted(active_v):
             vx, vy = h_coords[v]
             inc = h_adj[v]
@@ -864,7 +855,7 @@ class PlanarFisherKasteleyn:
 
 
 def build_12j_planar_chart(signs):
-    """Builds the 12-J planar subcubic graph chart (f = 10 free bits, planar coords, edges, linear mask, const)."""
+    """Builds the 12-J-pulse planar subcubic chart (f = 10 free phase variables)."""
     pulses = [0, "CZ", 1, 0, 0, "CZ", 1, 0, 0, "CZ", 1, 0, 0, "CZ", 1, 0]
     it = iter(signs)
     word = [("CZ", 0, 1) if k == "CZ" else ("J", k, next(it)) for k in pulses]
@@ -914,6 +905,25 @@ def build_12j_planar_chart(signs):
     return gates, len(free_signs), coords, sorted(edges), lin_new, c_new
 
 
+def eval_period3_exact_z_omega(f, edges, lin_mask, const_bit):
+    """
+    Exact Z[omega] evaluation of
+        (-1)^const_bit * sum_{x in F_2^f} (-1)^{sum_E x_u x_v + lin.x} * omega^{wt(x)}.
+    Returns (c0, c1, c2) representing c0 + c1*omega + c2*omega^2 (reduced by 1+omega+omega^2=0
+    only at norm computation: |c0 + c1*omega + c2*omega^2|^2 = (c0-c2)^2 + (c1-c2)^2 - (c0-c2)(c1-c2)).
+    """
+    coeffs = [0, 0, 0]
+    for x in range(1 << f):
+        sign_bit = const_bit ^ ((x & lin_mask).bit_count() & 1)
+        for u, v in edges:
+            sign_bit ^= ((x >> u) & 1) & ((x >> v) & 1)
+        coeffs[x.bit_count() % 3] += -1 if sign_bit else 1
+    c0, c1, c2 = coeffs
+    a, b = c0 - c2, c1 - c2
+    norm_sq = a * a + b * b - a * b
+    return (c0, c1, c2), norm_sq
+
+
 def main():
     t0 = time.perf_counter()
     rng = Random(20261212)
@@ -923,85 +933,121 @@ def main():
     print("=" * 100)
 
     # -------------------------------------------------------------------------
-    # CHECK 1: Theorem 1 — Exact Stabilizer Extent xi(|psi_k>) = (1 + 2^{1-k/2})^2 (k >= 4)
+    # CHECK 1: Lemma 1 & Theorem 1 — Exact Gauss-Sum Classification & xi(|psi_k>)
     # -------------------------------------------------------------------------
-    print("\n[CHECK 1] Theorem 1: Exact Stabilizer Extent of Single-Marked C^{k-1}Z|+^k> (k >= 4)")
+    print("\n[CHECK 1] Lemma 1 & Theorem 1: Exact Z_4 Classification & xi(|psi_k>) = (1 + 2^{1-k/2})^2 (k >= 4)")
     total_cccz = 0
     max_ratio = Fraction(0)
+    eq_counts = {}
     for j in range(5):
-        sums = enumerate_z4_quadratic_sums_containing_zero(j)
-        total_cccz += len(sums)
+        entries = enumerate_z4_quadratic_sums_with_rank(j)
+        total_cccz += len(entries)
         rhs = 9 * (1 << j)
-        for u, v in sums:
+        two_j = 1 << j
+        eq_j = 0
+        for u, v, rk in entries:
+            # Exact Lemma 1 checks:
+            mag2 = u * u + v * v
+            assert mag2 in (0, 1 << (2 * j - rk)), f"Lemma 1(1) failed at j={j}, rk={rk}"
+            if rk == 0:
+                assert (u, v) in ((0, 0), (two_j, 0)), f"Lemma 1(2) failed at j={j}"
+            elif rk == 1:
+                half = two_j >> 1
+                assert (u, v) in ((0, 0), (half, half), (half, -half)), f"Lemma 1(3) failed at j={j}"
+            else:
+                assert j >= 2 and 4 * mag2 <= two_j * two_j, f"Lemma 1(4) failed at j={j}"
+            # Exact k = 4 dual feasibility check: (u - 4)^2 + v^2 <= 9 * 2^j
             lhs = (u - 4) * (u - 4) + v * v
             assert lhs <= rhs
+            if lhs == rhs:
+                eq_j += 1
             r = Fraction(lhs, rhs)
             if r > max_ratio:
                 max_ratio = r
+        eq_counts[j] = eq_j
     assert total_cccz == 16933 and max_ratio == Fraction(1, 1)
+    assert eq_counts == {0: 1, 1: 0, 2: 1, 3: 0, 4: 36}
 
-    for k in (4, 5, 6, 8, 10):
+    # Exact rational checks for even k in {4, 6, 8, 10} (where t = 2^{-k/2} is rational):
+    for k in (4, 6, 8, 10):
+        t_q = Fraction(1, 1 << (k // 2))
+        xi_q = (1 + 2 * t_q) ** 2
+        omega_sq_q = Fraction(2, 1) / (1 - t_q)
+        assert omega_sq_q <= Fraction(8, 3) and omega_sq_q * omega_sq_q < 8  # < 2*sqrt(2)
+        if k == 4:
+            assert xi_q == Fraction(9, 4)
+        elif k == 6:
+            assert xi_q == Fraction(25, 16)
+        elif k == 8:
+            assert xi_q == Fraction(81, 64)
+        elif k == 10:
+            assert xi_q == Fraction(289, 256)
+    # Exact Q(sqrt(2)) check for k = 5: t = sqrt(2)/8, xi = (1 + sqrt(2)/4)^2 = 9/8 + sqrt(2)/2
+    # Dual witness norm^2 = 2/(1 - sqrt(2)/8) = 16/(8 - sqrt(2)) = 16(8 + sqrt(2))/62 = (64 + 8*sqrt(2))/31 < 8/3:
+    # Check 64 + 8*sqrt(2) < 248/3 <=> 192 + 24*sqrt(2) < 248 <=> 24*sqrt(2) < 56 <=> 1152 < 3136 (exact!)
+    assert 24 * 24 * 2 < (248 - 192) ** 2
+    # Floating-point vector-level sanity checks for k in {4, 5, 6, 8}
+    for k in (4, 5, 6, 8):
+        dim = 1 << k
         t = 2.0 ** (-0.5 * k)
         xi_ex = (1.0 + 2.0 * t) ** 2
         omega_sq = 2.0 / (1.0 - t)
-        assert omega_sq <= 8.0 / 3.0 + 1e-12
-        assert omega_sq < 2.0 * math.sqrt(2.0)
-        # Verify 2-term primal identity & dual value directly for small k <= 8
-        if k <= 8:
-            dim = 1 << k
-            inv_d = 2.0 ** (-0.5 * k)
-            psi = [(-inv_d if x == 0 else inv_d) for x in range(dim)]
-            primal = [inv_d - (2.0 * inv_d if x == 0 else 0.0) for x in range(dim)]
-            assert max(abs(a - b) for a, b in zip(psi, primal)) < 1e-15
-            omega = [(inv_d - (1.0 if x == 0 else 0.0)) / (1.0 - t) for x in range(dim)]
-            dual_ip = sum(a * b for a, b in zip(omega, psi))
-            assert abs(dual_ip * dual_ip - xi_ex) < 1e-13
-            assert abs(sum(a * a for a in omega) - omega_sq) < 1e-13
-    print(f"  * k = 4 (CCCZ): {total_cccz:,}/16,933 exact integer Z_4 dual checks PASS -> xi(|CCCZ>) = 9/4")
-    print(f"  * k in {{4,5,6,8,10}}: primal = dual xi(|psi_k>) = (1 + 2^{{1-k/2}})^2 verified (k=6: 25/16)")
+        psi = [(-t if x == 0 else t) for x in range(dim)]
+        primal = [t - (2.0 * t if x == 0 else 0.0) for x in range(dim)]
+        assert max(abs(a - b) for a, b in zip(psi, primal)) < 1e-15
+        omega = [(t - (1.0 if x == 0 else 0.0)) / (1.0 - t) for x in range(dim)]
+        dual_ip = sum(a * b for a, b in zip(omega, psi))
+        assert abs(dual_ip * dual_ip - xi_ex) < 1e-13
+        assert abs(sum(a * a for a in omega) - omega_sq) < 1e-13
+    print(f"  * Exact Lemma 1 + k=4 dual check: {total_cccz:,}/16,933 PASS (equalities at j=0,2,4: 1,1,36)")
+    print("  * Exact Fraction (k=4,6,8,10), Q(sqrt(2)) (k=5), & float vector checks (k<=8) PASS")
 
     # -------------------------------------------------------------------------
-    # CHECK 2: Theorem 2 — Exact 3-Design Identities for Stab_1, Stab_2 & Alignment Bounds
+    # CHECK 2: Theorem 2 — Exact Rational 3-Design Check (Stab_1, Stab_2) & Norms
     # -------------------------------------------------------------------------
-    print("\n[CHECK 2] Theorem 2: Exact Rational 3-Design Verification (Stab_1, Stab_2) & Mixed Multiplicativity")
+    print("\n[CHECK 2] Theorem 2: Exact Rational 3-Design Verification (Stab_1, Stab_2) & Witness Norms")
     n_st1, n_st2 = verify_exact_3design_stab1_and_stab2()
     assert n_st1 == 6 and n_st2 == 60
-    # Verify universal norm threshold ||omega||^2 <= 2*sqrt(2) across all five resource families
-    bound_2s2 = 2.0 * math.sqrt(2.0)
-    norms = {
-        "|psi_4> (CCCZ)": 8.0 / 3.0,
-        "|CCZ>": 16.0 / 9.0,
-        "|Psi_k> (k-CCZ star, k>=2)": 2.0,
-        "|G_2> (2-step 3q Grover)": 16.0 / 9.0,
-        "|R> and |T> (equatorial)": 4.0 - 2.0 * math.sqrt(2.0),
-    }
-    for name, nsq in norms.items():
-        assert nsq < bound_2s2
-    print(f"  * Exact rational 3-design check: Stab_1 ({n_st1} states) & Stab_2 ({n_st2} states) PASS (0 residual)")
-    print(f"  * All 5 resource dual witnesses obey ||omega||^2 <= 8/3 < 2*sqrt(2) = {bound_2s2:.6f} -> exact mixed multiplicativity")
+    # Exact algebraic norm bounds ||omega||^2 <= 8/3 < 2*sqrt(2) < 4 across all five families
+    assert Fraction(8, 3) ** 2 < 8  # (8/3)^2 = 64/9 < 72/9 = 8 = (2*sqrt(2))^2
+    assert Fraction(16, 9) < Fraction(8, 3)
+    assert Fraction(2, 1) < Fraction(8, 3)
+    # Equatorial: ||omega||^2 = 4 - 2*sqrt(2) < 8/3 <=> 4/3 < 2*sqrt(2) <=> 16/9 < 8 (exact!)
+    assert Fraction(16, 9) < 8
+    print(f"  * Exact rational 3-design check: Stab_1 ({n_st1} states, 64 entries) & Stab_2 ({n_st2} states, 4,096 entries) PASS")
+    print("  * Exact algebraic norm bounds: all 5 families satisfy ||omega||^2 <= 8/3 < 2*sqrt(2) < 4")
 
     # -------------------------------------------------------------------------
-    # CHECK 3: Theorem 3 — Pure-Real 8-Term CCZ, Overlapping CCZ Stars, & 54-CCZ `Alg Slice-CCZ`
+    # CHECK 3: Theorem 3 — Exact Integer 512-State CCZ Audit, 2-Wire/1-Wire Stars, & 60-Var Sum
     # -------------------------------------------------------------------------
-    print("\n[CHECK 3] Theorem 3: Pure-Real 8-Term CCZ, Exact xi(|Psi_k>) = 2, & Live 60-Var 54-CCZ Circuit")
-    # 3a. Exhaustive 512 diagonal Z_4 phase states vs |CCZ>
-    ccz_vec = [(-1.0 if x == 7 else 1.0) / math.sqrt(8.0) for x in range(8)]
-    max_ccz_ov = 0.0
-    n_ccz_max = 0
+    print("\n[CHECK 3] Theorem 3: Exact CCZ Maximizers, Overlapping Stars, & 60-Var Scaled Benchmark")
+    # 3a. Exact integer check over all 512 diagonal Z_4-quadratic 3-qubit states vs |CCZ>
+    iu = (1, 0, -1, 0)
+    iv = (0, 1, 0, -1)
+    max_sq_int = 0
+    ccz_maximizers = []
     for d0, d1, d2 in product(range(4), repeat=3):
         for m01, m02, m12 in product(range(2), repeat=3):
-            ov = 0j
+            u_re = 0
+            u_im = 0
             for x in range(8):
                 x0, x1, x2 = x & 1, (x >> 1) & 1, (x >> 2) & 1
                 q = (d0 * x0 + d1 * x1 + d2 * x2 + 2 * (m01 * x0 * x1 + m02 * x0 * x2 + m12 * x1 * x2)) & 3
-                ov += ((1j ** (-q)) / math.sqrt(8.0)) * ccz_vec[x]
-            mag = abs(ov)
-            if mag > max_ccz_ov + 1e-12:
-                max_ccz_ov = mag; n_ccz_max = 1
-            elif abs(mag - max_ccz_ov) < 1e-12:
-                n_ccz_max += 1
-    assert abs(max_ccz_ov - 0.75) < 1e-14 and n_ccz_max == 8
-    # 3b. Pointwise 8/8 pure-real identity
+                sgn = -1 if x == 7 else 1
+                neg_q = (-q) & 3
+                u_re += sgn * iu[neg_q]
+                u_im += sgn * iv[neg_q]
+            sq = u_re * u_re + u_im * u_im
+            if sq > max_sq_int:
+                max_sq_int = sq
+                ccz_maximizers = [(d0, d1, d2, m01, m02, m12)]
+            elif sq == max_sq_int:
+                ccz_maximizers.append((d0, d1, d2, m01, m02, m12))
+    assert max_sq_int == 36 and len(ccz_maximizers) == 8
+    # Verify every maximizer is pure-real (all linear Z_4 coeffs even!)
+    assert all((d0 & 1) == 0 and (d1 & 1) == 0 and (d2 & 1) == 0 for d0, d1, d2, _, _, _ in ccz_maximizers)
+
+    # 3b. Exact pointwise 8/8 pure-real identity (Bravyi et al. eq. 108 expansion)
     for x in range(8):
         bits = (x & 1, (x >> 1) & 1, (x >> 2) & 1)
         exact_ccz = -1 if x == 7 else 1
@@ -1013,7 +1059,26 @@ def main():
             s8 += -1 if p else 1
         assert s8 == 6 * exact_ccz
 
-    # 3c. Exact 1-shared-wire star: all 1,024 symmetric 4x4 F_2 matrices M_0 = Q + diag(L mod 2)
+    # 3c. Exact 2-shared-wire Clifford equivalence check for k = 1, 2, 3, 4
+    for k_star in (1, 2, 3, 4):
+        n_q = k_star + 2
+        seen_out = set()
+        for x in range(1 << n_q):
+            x0 = x & 1
+            x1 = (x >> 1) & 1
+            parity_tail = 0
+            for j in range(1, k_star + 1):
+                parity_tail ^= (x >> (j + 1)) & 1
+            # Phase of |Phi^(2)_k> at x:
+            ph_star = x0 & x1 & parity_tail
+            # Image under prod_{j=2}^k CNOT_{j+1 -> 2}: maps bit 2 to parity_tail, fixes all others
+            y = (x & ~(1 << 2)) | (parity_tail << 2)
+            seen_out.add(y)
+            ph_ccz = (y & 1) & ((y >> 1) & 1) & ((y >> 2) & 1)
+            assert ph_star == ph_ccz
+        assert len(seen_out) == (1 << n_q)
+
+    # 3d. Exact 1-shared-wire star: all 1,024 symmetric 4x4 F_2 matrices M_0 = Q + diag(L mod 2)
     n_sym4, min_rsum, max_star_ov = verify_all_symmetric_4x4_f2_star_bound()
     for x in range(32):
         x0 = x & 1
@@ -1022,7 +1087,7 @@ def main():
             (1 if x0 == 0 else 0) + (1 if x0 == 1 else 0) * (-1 if ((y0 & y1) ^ (y2 & y3)) else 1)
         )
 
-    # 3d. Cross-check exact Z[i] O(n^3) quadratic Gauss evaluator on 20 random 8-variable graphs
+    # 3e. Cross-check exact Z[i] O(n^3) quadratic Gauss evaluator on 20 random 8-variable graphs
     for _ in range(20):
         c_g = rng.randrange(4)
         d_g = [rng.randrange(4) for _ in range(8)]
@@ -1044,17 +1109,48 @@ def main():
             else: bf_im -= 1
         assert re_ex == bf_re and im_ex == bf_im
 
-    # 3e. Live 60-variable connected non-planar 54-CCZ (378-T equiv) `Alg Slice-CCZ`
-    d_g, h_g2, c_g2, lin_g2, e_g2, t_g2 = compile_grover_2step_3q_cubic(7, 7)
-    g2_bf = eval_cubic_bruteforce_12(c_g2, lin_g2, e_g2, t_g2)
-    assert abs((g2_bf * (2.0 ** (-0.5 * h_g2))) ** 2 - 121.0 / 128.0) < 1e-14
+    # 3f. Seeded empirical benchmark: 60-variable, 54-cubic-term scaled cubic exponential sum
+    # First verify exact integer Grover path-sum vector for ALL 8 readout strings:
+    grover_readouts = []
+    for r_out in range(8):
+        _, h_g2_r, c_r, lin_r, e_r, t_r = compile_grover_2step_3q_cubic(7, r_out)
+        grover_readouts.append(eval_cubic_bruteforce_12(c_r, lin_r, e_r, t_r))
+    assert grover_readouts == [-16, -16, -16, -16, -16, -16, -16, 176]
 
+    d_g, h_g2, c_g2, lin_g2, e_g2, t_g2 = compile_grover_2step_3q_cubic(7, 7)
     n_body = 46
     base46_edges = sorted({(min(i, (i + st) % n_body), max(i, (i + st) % n_body))
                            for i in range(n_body) for st in (1, 7, 17)})
     star1_pairs = [(min(k, (k + 1) % n_body), max(k, (k + 1) % n_body)) for k in range(25)]
     star2_pairs = [(min(k, (k + 3) % n_body), max(k, (k + 3) % n_body)) for k in range(25)]
     assert len(set(star1_pairs)) == 25 and len(set(star2_pairs)) == 25
+
+    # Verify connectivity of the 60-variable interaction graph (12 Grover + 46 body + 2 slice vars):
+    # Variables 0..11: Grover; 12..57: body; 58: c1 (coupled to var 0 and star1_pairs); 59: c2 (coupled to var 6 and star2_pairs)
+    adj60 = [set() for _ in range(60)]
+    for u, v in e_g2:
+        adj60[u].add(v); adj60[v].add(u)
+    for a, b, c in t_g2:
+        for x1, x2 in ((a, b), (a, c), (b, c)):
+            adj60[x1].add(x2); adj60[x2].add(x1)
+    for u, v in base46_edges:
+        adj60[12 + u].add(12 + v); adj60[12 + v].add(12 + u)
+    adj60[58].add(0); adj60[0].add(58)
+    adj60[59].add(6); adj60[6].add(59)
+    for u, v in star1_pairs:
+        adj60[58].add(12 + u); adj60[12 + u].add(58)
+        adj60[58].add(12 + v); adj60[12 + v].add(58)
+    for u, v in star2_pairs:
+        adj60[59].add(12 + u); adj60[12 + u].add(59)
+        adj60[59].add(12 + v); adj60[12 + v].add(59)
+    vis = {0}
+    dq = deque([0])
+    while dq:
+        cur = dq.popleft()
+        for nb in adj60[cur]:
+            if nb not in vis:
+                vis.add(nb); dq.append(nb)
+    assert len(vis) == 60
 
     exact_star_sum = 0
     for c1, c2 in product((0, 1), repeat=2):
@@ -1074,14 +1170,14 @@ def main():
         if c2: es.symmetric_difference_update(star2_pairs)
         s_sum_c = eval_quad_real_f2(n_body, 0, 0, list(es))
         exact_full60 += g_sum_c * s_sum_c
-    phys_scale = (2.0 ** (-0.5 * h_g2)) / float(norm_star)
-    exact_amp60 = exact_full60 * phys_scale
+    scale_60 = (2.0 ** (-0.5 * h_g2)) / float(norm_star)
+    exact_val60 = exact_full60 * scale_60
 
     base58 = list(e_g2) + [(u + 12, v + 12) for u, v in base46_edges]
     star1_g = [(u + 12, v + 12) for u, v in star1_pairs]
     star2_g = [(u + 12, v + 12) for u, v in star2_pairs]
     K_draws = 1024
-    mc_scale = 4.0 * ((4.0 / 3.0) ** 4) * phys_scale
+    mc_scale = 4.0 * ((4.0 / 3.0) ** 4) * scale_60
     acc_mc = 0.0
     for _ in range(K_draws):
         c1, c2 = rng.getrandbits(1), rng.getrandbits(1)
@@ -1101,48 +1197,53 @@ def main():
                 ed = (vs[u], vs[v]) if vs[u] < vs[v] else (vs[v], vs[u])
                 es.symmetric_difference_update([ed])
         acc_mc += float(eval_quad_real_f2(58, c_cur, l_cur, list(es)))
-    est_amp60 = (acc_mc / K_draws) * mc_scale
-    err_60 = abs(est_amp60 - exact_amp60)
+    est_val60 = (acc_mc / K_draws) * mc_scale
+    err_60 = abs(est_val60 - exact_val60)
     assert err_60 < 0.25
-    print(f"  * 512 diagonal Z_4 check for |CCZ>: max overlap = 3/4 ({n_ccz_max} pure-real hits); 8/8 identity PASS")
-    print(f"  * {n_sym4:,}/1,024 symmetric 4x4 F_2 matrices M_0 = Q + diag(L mod 2): min rank sum = {min_rsum}, max overlap = {max_star_ov:.4f} (5/8) < 1/sqrt(2)")
-    print(f"  * Live 60-var 54-CCZ `Alg Slice-CCZ` (1,024 draws, eff xi = {4*(16/9)**4:.2f}): est = {est_amp60:.4f} vs exact = {exact_amp60:.4f} (err = {err_60:.4f})")
+    print(f"  * Exact integer 512-state |CCZ> audit: max |<s|CCZ>|^2 = 36/64 (8/8 pure-real hits); 8/8 identity PASS")
+    print("  * Exact 2-shared-wire Clifford equivalence (k=1..4) PASS")
+    print(f"  * Exact {n_sym4:,}/1,024 symmetric 4x4 F_2 matrices: min rank sum = {min_rsum}, full-support bound = {max_star_ov:.4f} (5/8) < 1/sqrt(2)")
+    print(f"  * Seeded 60-var 54-cubic scaled-sum benchmark (1,024 draws, bound = {4*(16/9)**4:.2f}): est = {est_val60:.4f} vs exact = {exact_val60:.4f} (err = {err_60:.4f})")
 
     # -------------------------------------------------------------------------
-    # CHECK 4: Theorem 4 — Exact Grover xi(|G_2>) = 25/18, Period-3 Extent & Planar FK-Join
+    # CHECK 4: Theorem 4 — Exact Grover xi(|G_2>) = 25/18, Period-3 & Planar FK-Join
     # -------------------------------------------------------------------------
-    print("\n[CHECK 4] Theorem 4: Exact 2-Step Grover xi(|G_2>) = 25/18 & Period-3 Clifford vs. FK-Join")
-    # 4a. Exact 2-step 3-qubit Grover output state |G_2> = (11|0> - sum_{x!=0}|x>)/sqrt(128)
-    g_exact = [(11.0 if x == 0 else -1.0) / math.sqrt(128.0) for x in range(8)]
-    g_decomp = [0.0] * 8
-    g_decomp[0] += 26.0 / (3.0 * math.sqrt(128.0))
-    l1_g = 26.0 / (3.0 * math.sqrt(128.0))
+    print("\n[CHECK 4] Theorem 4: Exact 2-Step Grover xi(|G_2>) = 25/18, Period-3 Extent & Planar FK-Join")
+    # 4a. Exact Fraction primal & dual check for |G_2> = (11|0> - sum_{x!=0}|x>)/sqrt(128)
+    # Work with unnormalized vector sqrt(128)|G_2> = (11, -1, ..., -1) in exact Fraction:
+    g_int = [Fraction(11 if x == 0 else -1) for x in range(8)]
+    g_decomp_q = [Fraction(0)] * 8
+    g_decomp_q[0] += Fraction(26, 3)
+    l1_num = Fraction(26, 3)
     for c in range(1, 8):
         H = [x for x in range(8) if ((x & c).bit_count() & 1) == 0]
         assert len(H) == 4
-        wt = 2.0 / (3.0 * math.sqrt(128.0))
-        l1_g += wt
+        wt = Fraction(2, 3)
+        l1_num += wt
         for x in H:
-            g_decomp[x] += wt * (0.5 if x == 0 else -0.5)
-    assert max(abs(a - b) for a, b in zip(g_decomp, g_exact)) < 1e-14
-    assert abs(l1_g * l1_g - 25.0 / 18.0) < 1e-14
+            g_decomp_q[x] += wt * (Fraction(1, 2) if x == 0 else Fraction(-1, 2))
+    assert g_decomp_q == g_int
+    assert (l1_num * l1_num) / 128 == Fraction(25, 18)
 
-    w_g = [1.0 if x == 0 else -1.0 / 3.0 for x in range(8)]
-    w_dot_g = sum(a * b for a, b in zip(w_g, g_exact))
-    assert abs(w_dot_g * w_dot_g - 25.0 / 18.0) < 1e-14
+    w_q = [Fraction(1) if x == 0 else Fraction(-1, 3) for x in range(8)]
+    w_dot_g_num = sum(a * b for a, b in zip(w_q, g_int))
+    assert (w_dot_g_num * w_dot_g_num) / 128 == Fraction(25, 18)
+    assert sum(a * a for a in w_q) == Fraction(16, 9)
+
     total_grov = 0
     for j in range(4):
-        sums = enumerate_z4_quadratic_sums_containing_zero(j)
-        total_grov += len(sums)
-        for u, v in sums:
+        entries = enumerate_z4_quadratic_sums_with_rank(j)
+        total_grov += len(entries)
+        for u, v, _ in entries:
             assert (4 - u) ** 2 + v ** 2 <= 9 * (1 << j)
     assert total_grov == 549
 
-    # 4b. Period-3 exact extent xi(|R>) = (cos(pi/24)/cos(pi/8))^2 = ((sqrt(2)+sqrt(3)-1)/2)^2
+    # 4b. Period-3 exact extent (double-precision cross-check of analytic proof)
     phi = math.pi / 6.0
     alpha = (cmath.exp(1j * phi) - 1j) / (1.0 - 1j)
     beta = (1.0 - cmath.exp(1j * phi)) / (1.0 - 1j)
-    assert abs((alpha + beta) - 1.0) < 1e-15 and abs((alpha * 1j - beta) - OMEGA) < 1e-15
+    assert abs((alpha + beta) - 1.0) < 1e-15 and abs((alpha + 1j * beta) - cmath.exp(1j * phi)) < 1e-15
+    assert abs((alpha * 1j - beta) - OMEGA) < 1e-15
     l1_R = abs(alpha) + abs(beta)
     closed_R = (math.sqrt(2.0) + math.sqrt(3.0) - 1.0) / 2.0
     dual_R = math.cos(math.pi / 24.0) / math.cos(math.pi / 8.0)
@@ -1151,13 +1252,17 @@ def main():
     xi_T = 4.0 - 2.0 * math.sqrt(2.0)
     assert xi_R < xi_T
 
-    # 4c. Exact `Alg R-Clif` & `Alg FK-Join` on the 12-J planar subcubic gadgets (3549/4096 vs 3/4096)
+    # 4c. Exact Z[omega] verification + float `Alg R-Clif` & `Alg FK-Join` on 12-pulse gadgets (f = 10 free vars)
     gadgets = [
-        ("PLUS (YES)", [1, -1, 1, 1, 1, 1, -1, 1, 1, -1, 1, 1], Fraction(3549, 4096)),
-        ("MINUS (NO)", [-1, -1, -1, -1, 1, -1, 1, -1, -1, -1, -1, -1], Fraction(3, 4096)),
+        ("PLUS (YES)", [1, -1, 1, 1, 1, 1, -1, 1, 1, -1, 1, 1], Fraction(3549, 4096), (-29, -9, 38)),
+        ("MINUS (NO)", [-1, -1, -1, -1, 1, -1, 1, -1, -1, -1, -1, -1], Fraction(3, 4096), (1, -1, 0)),
     ]
-    for label, signs, exact_p in gadgets:
+    for label, signs, exact_p, exp_zomega in gadgets:
         gates, f, coords, edges, lin_mask, const_bit = build_12j_planar_chart(signs)
+        assert gates == 12 and f == 10
+        z_coeffs, z_nsq = eval_period3_exact_z_omega(f, edges, lin_mask, const_bit)
+        assert z_coeffs == exp_zomega and Fraction(z_nsq, 1 << gates) == exact_p
+
         lin_bits = [(lin_mask >> i) & 1 for i in range(f)]
         amp_rc = 0j
         for mask in range(1 << f):
@@ -1192,15 +1297,13 @@ def main():
         prob_fk = (abs(amp_fk * gph) ** 2) / (1 << gates)
         assert abs(prob_fk - float(exact_p)) < 1e-12
 
-    # 4d. Degree-4 irrational non-Clifford 3x3 planar grid exact S-join cross-check vs 2^9 brute force
-    coords33 = [(float(c), float(r)) for r in range(3) for c in range(3)]
+    # 4d. Degree-4 non-Clifford complex-coupling 3x3 planar grid + scale-invariance regression test
     edges33 = [(3 * r + c, 3 * r + c + 1) for r in range(3) for c in range(2)] + \
               [(3 * r + c, 3 * (r + 1) + c) for r in range(2) for c in range(3)]
     K33 = [complex(0.17 + 0.03 * i, 0.41 + 0.05 * i) for i in range(len(edges33))]
-    fk33 = PlanarFisherKasteleyn(coords33, edges33)
-    max_fk_err = 0.0
-    for S_test in (set(), {0, 8}, {1, 4, 5, 7}, {0, 2, 3, 4, 6, 8}):
-        z_pf = fk33.eval_Z_S(K33, S_test)
+    S_tests = (set(), {0, 8}, {1, 4, 5, 7}, {0, 2, 3, 4, 6, 8})
+    bf_vals = {}
+    for S_test in S_tests:
         z_bf = 0j
         for sm in range(1 << 9):
             sig = [1.0 if ((sm >> i) & 1) == 0 else -1.0 for i in range(9)]
@@ -1209,13 +1312,22 @@ def main():
                 prod_s *= sig[v]
             en = sum(K33[eid] * sig[u] * sig[v] for eid, (u, v) in enumerate(edges33))
             z_bf += prod_s * cmath.exp(en)
-        max_fk_err = max(max_fk_err, abs(z_pf - z_bf) / max(1.0, abs(z_bf)))
+        bf_vals[frozenset(S_test)] = z_bf
+
+    max_fk_err = 0.0
+    for scale in (1.0, 0.1, 0.05, 0.01, 0.001):
+        coords33_s = [(scale * float(c), scale * float(r)) for r in range(3) for c in range(3)]
+        fk33 = PlanarFisherKasteleyn(coords33_s, edges33)
+        for S_test in S_tests:
+            z_pf = fk33.eval_Z_S(K33, S_test)
+            z_bf = bf_vals[frozenset(S_test)]
+            max_fk_err = max(max_fk_err, abs(z_pf - z_bf) / max(1.0, abs(z_bf)))
     assert max_fk_err < 1e-13
 
-    print(f"  * 2-step 3q Grover |G_2>: {total_grov}/549 exact integer Z_4 dual checks PASS -> xi(|G_2>) = 25/18")
-    print(f"  * Period-3 |R>: xi(|R>) = {xi_R:.8f} === (cos(pi/24)/cos(pi/8))^2 < xi(|T>) = {xi_T:.8f}")
-    print(f"  * 12-J planar gadgets (3549/4096 vs 3/4096): `Alg R-Clif` & `Alg FK-Join` match exact to < 1e-12")
-    print(f"  * Degree-4 3x3 irrational planar Ising S-joins vs 2^9 brute force: max rel err = {max_fk_err:.2e}")
+    print(f"  * Exact Fraction primal/dual + {total_grov}/549 exact integer dual checks for |G_2>: xi(|G_2>) = 25/18 PASS")
+    print(f"  * Period-3 |R>: xi(|R>) = {xi_R:.8f} = (cos(pi/24)/cos(pi/8))^2 < xi(|T>) = {xi_T:.8f}")
+    print("  * 12-pulse (f=10) gadgets: exact Z[omega] (3549/4096, 3/4096) & float `Alg R-Clif`/`Alg FK-Join` PASS (< 1e-12)")
+    print(f"  * Degree-4 3x3 non-Clifford grid across 5 coordinate scales (1.0..0.001): max scale-protected err = {max_fk_err:.2e}")
 
     elapsed = time.perf_counter() - t0
     print("\n" + "=" * 100)

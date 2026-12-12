@@ -2,7 +2,7 @@
   "title": "Exact Stabilizer Extent and Multiplicativity of Single-Marked Multi-Controlled Phase States, Overlapping CCZ Stars, and Period-3 Resource States",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>We establish exact closed-form stabilizer extents, a universal norm-based stabilizer-alignment multiplicativity criterion, exact overlapping-CCZ submultiplicative compression, and exact Grover and period-3 resource analyses. For every k &gt;= 4, the single-marked multi-controlled phase state C^{k-1}Z|+^k&gt; has exact stabilizer extent (1 + 2^{1-k/2})^2 (9/4 for CCCZ, 25/16 for C^5Z, decreasing to 1 as k grows), proved via a two-term primal decomposition and a dual witness certified across all Z_4-quadratic Gauss-sum regimes (and exhaustively over all 16,933 normalized Z_4-quadratic patterns at k=4). Any optimal dual witness obeying F_0(omega)=1 and ||omega||^2 &lt;= 2*sqrt(2) is automatically stabilizer-aligned (using the exact 3-design ratio 3/(2^j+2) &gt;= 2^{-j/2} for j=1,2 and the norm bound for j &gt;= 3), yielding exact mixed-family multiplicativity across arbitrary tensor products of C^{k-1}Z|+^k&gt; (k &gt;= 4), |CCZ&gt;, one-shared-wire CCZ stars, two-step 3-qubit Grover outputs, and period-3/T equatorial states. We also give an explicit pure-real 8-term F_2-quadratic CCZ identity attaining xi(|CCZ&gt;)=16/9, prove exact xi=2 for every 1-shared-wire k-CCZ fan-out star (k &gt;= 2), prove exact xi(|G_2&gt;)=25/18 for the 2-step 3-qubit Grover output state, and compare period-3 equatorial extent against a zero-sign-ambiguity planar Fisher-Kasteleyn S-join Pfaffian solver.</p><p>Ordinary BPP versus BQP remains strictly open. Nothing here proves general stabilizer-extent multiplicativity for arbitrary magic states (false by Heimendahl et al. 2021) or unconditional classical circuit lower bounds. This is an informal AI-assisted mathematical preprint with executable pure-Python checks, not Lean certification or human peer review.</p>",
+  "description": "<p>We determine exact closed-form stabilizer extents, mixed-width multiplicativity via stabilizer-aligned optimal dual witnesses, exact overlapping-CCZ submultiplicative compression, and exact Grover and period-3 resource analyses. For every k &gt;= 4, the shifted single-marked multi-controlled phase state |psi_k&gt; = X^{otimes k} C^{k-1}Z|+^k&gt; has exact stabilizer extent (1 + 2^{1-k/2})^2 (9/4 for CCCZ, 25/16 for C^5Z, decreasing to 1 as k grows), proved via a two-term primal decomposition and a dual witness certified across all Z_4-quadratic Gauss-sum regimes (and exhaustively in exact integer arithmetic over all 16,933 normalized Z_4-quadratic patterns at k=4). Applying the stabilizer-alignment criterion F_0(omega_hat) &gt;= 1/4 and Theorem 5 of Bravyi et al. (2019, Lemma 11, Corollary 4, Theorem 5)—with a self-contained elementary proof at ||omega||^2 &lt;= 2*sqrt(2) using the j=1,2 projective 3-design ratio—to our optimal dual witnesses certifies exact mixed-family multiplicativity across arbitrary tensor products of |psi_k&gt; (k &gt;= 4), |CCZ&gt; (and 2-shared-wire stars), 1-shared-wire CCZ stars, 2-step 3-qubit Grover outputs, and period-3/T equatorial states. Using the pure-real F_2-quadratic expansion of Bravyi et al.'s 8-term CCZ orbit decomposition, we prove exact xi=2 for every 1-shared-wire k-CCZ fan-out star (k &gt;= 2), prove a rank-sensitive slice-plus-CCZ bound xi(|P_3&gt;) &lt;= 2^s(16/9)^g and importance-sampling stabilizer-overlap estimator, prove exact xi(|G_2&gt;)=25/18 for the 2-step 3-qubit Grover output state, and compare period-3 equatorial extent against a planar Ising S-join Fisher-Kasteleyn Pfaffian reduction and its connected even-subset coefficient mass.</p><p>Ordinary BPP versus BQP remains strictly open. Nothing here proves general stabilizer-extent multiplicativity for arbitrary magic states (false by Heimendahl et al. 2021) or unconditional classical simulation or circuit lower bounds. This is an informal AI-assisted mathematical preprint with executable pure-Python checks, not Lean certification or human peer review.</p>",
   "creators": [
     {
       "name": "Fredriksen, Daniel",
@@ -11,7 +11,7 @@
     }
   ],
   "license": "CC-BY-4.0",
-  "version": "1.0.0",
+  "version": "0.9.0-draft",
   "keywords": [
     "stabilizer extent",
     "magic states",
@@ -28,6 +28,16 @@
     },
     {
       "identifier": "10.48550/arXiv.2007.04363",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.48550/arXiv.quant-ph/0304125",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.48550/arXiv.1510.02767",
       "scheme": "doi",
       "relation": "references"
     },

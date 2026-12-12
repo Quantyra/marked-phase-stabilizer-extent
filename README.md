@@ -4,27 +4,29 @@
 
 ## Summary
 
-This standalone preprint package establishes exact closed-form stabilizer extents, a universal norm-based stabilizer-alignment multiplicativity criterion, exact overlapping-$\mathrm{CCZ}$ submultiplicative compression, and exact Grover/period-$3$ resource analyses:
+This standalone preprint package establishes exact closed-form stabilizer extents, mixed-width multiplicativity via stabilizer-aligned optimal dual witnesses, exact overlapping-$\mathrm{CCZ}$ submultiplicative compression, and exact Grover/period-$3$ resource analyses:
 
-1. **Exact extent of $\mathrm{C}^{k-1}Z\ket{+^k}$ for all $k \ge 4$ (Theorem 1):** Proves $\xi(\ket{\psi_k}) = (1 + 2^{1-k/2})^2$ for every $k \ge 4$ ($\xi(\ket{\mathrm{CCCZ}}) = 9/4$, $\xi(\ket{\mathrm{C}^5 Z}) = 25/16$, strictly decreasing to $1$), certified by a two-term primal decomposition and a dual witness checked analytically via a four-regime $\mathbb{Z}_4$-quadratic Gauss-sum classification (Lemma 1) and exhaustively over all $16{,}933$ normalized $\mathbb{Z}_4$-quadratic patterns at $k=4$.
-2. **Universal $\|\omega\|^2 \le 2\sqrt{2}$ stabilizer-alignment criterion and mixed multiplicativity (Theorem 2):** Proves that any optimal dual witness with $F_0(\omega)=1$ and $\|\omega\|^2 \le 2\sqrt{2}$ is automatically stabilizer-aligned (via the exact complex projective $3$-design ratio $3/(2^j+2) \ge 2^{-j/2}$ for $j=1,2$ and the norm ceiling for $j \ge 3$), yielding exact mixed-width multiplicativity across all five resource families in this paper via Bravyi et al. (2019, Theorem 5).
-3. **Pure-real $8$-term $\mathrm{CCZ}$ identity and overlapping $\mathrm{CCZ}$-star compression (Theorem 3):** Gives an explicit pure-real $\mathbb{F}_2$-quadratic $8$-term decomposition attaining $\xi(\ket{\mathrm{CCZ}}) = 16/9$, proves exact $\xi = 16/9$ for all $2$-shared-wire stars and exact $\xi(\ket{\Psi_k}) = 2$ for every $1$-shared-wire $k$-$\mathrm{CCZ}$ fan-out star ($k \ge 2$), and combines both into `Alg Slice-CCZ` (demonstrated on a connected $60$-variable $54$-$\mathrm{CCZ}$ circuit).
-4. **Exact two-step Grover extent and period-$3$ planar duality (Theorem 4):** Proves exact $\xi(\ket{G_2}) = 25/18$ for the two-step three-qubit Grover output state (`549` exact dual checks), and contrasts the period-$3$ equatorial extent $\xi(\ket{R}^{\otimes f}) = (\cos(\pi/24)/\cos(\pi/8))^{2f}$ against a zero-sign-ambiguity planar Fisher–Kasteleyn $S$-join Pfaffian solver, isolating a complementary $2^{\Omega(f)}$ barrier on all-vertex planar subcubic period-$3$ instances.
+1. **Exact extent of $\mathrm{C}^{k-1}Z\ket{+^k}$ for all $k \ge 4$ (Theorem 1):** Proves $\xi(\ket{\psi_k}) = (1 + 2^{1-k/2})^2$ for every $k \ge 4$ ($\xi(\ket{\mathrm{CCCZ}}) = 9/4$, $\xi(\ket{\mathrm{C}^5 Z}) = 25/16$, strictly decreasing to $1$), certified by a two-term primal decomposition and a dual witness distinct from $\ket{\psi_k}$ checked analytically via a four-regime $\mathbb{Z}_4$-quadratic Gauss-sum classification (Lemma 1) and exhaustively in exact integer arithmetic over all $16{,}933$ normalized $\mathbb{Z}_4$-quadratic patterns at $k=4$.
+2. **Mixed-family multiplicativity via stabilizer-aligned dual witnesses (Theorem 2):** Applies the alignment criterion $F_0(\hat{\omega}) \ge 1/4$ (equivalently $\|\omega\|^2 \le 4$) and Theorem 5 of Bravyi et al. (2019, Lemma 11, Corollary 4, Theorem 5)—together with a self-contained elementary proof at $\|\omega\|^2 \le 2\sqrt{2}$ using only the $j \in \{1, 2\}$ projective stabilizer $3$-design ratio $3/(2^j+2)$—to our optimal dual witnesses (all obeying $\|\omega\|^2 \le 8/3 < 2\sqrt{2} < 4$), yielding exact mixed-width multiplicativity across arbitrary products of all five resource families treated here.
+3. **Overlapping $\mathrm{CCZ}$-star compression and rank-sensitive slicing (Theorem 3):** Records the explicit pure-real $\mathbb{F}_2$-quadratic polynomial expansion of Bravyi et al.'s (2019, eqs. 107–108) $8$-term $\mathrm{CCZ}$ orbit decomposition (certifying in exact integer arithmetic that these $8$ states are the unique global fidelity maximizers among all $512$ diagonal $\mathbb{Z}_4$ states), proves exact $\xi = 16/9$ for all $2$-shared-wire stars and exact $\xi(\ket{\Psi_k}) = 2$ for every $1$-shared-wire $k$-$\mathrm{CCZ}$ fan-out star ($k \ge 2$), and proves a rank-sensitive bound $\xi(\ket{P_3}) \le 2^s(16/9)^g$ ($s = \operatorname{rank}_{\mathbb{F}_2} L$) and importance-sampling estimator for stabilizer overlaps $\braket{\chi}{P_3}$, demonstrated empirically on a connected $60$-variable, $54$-cubic-term scaled exponential-sum benchmark.
+4. **Exact two-step Grover extent and period-$3$ planar reductions (Theorem 4):** Proves exact $\xi(\ket{G_2}) = 25/18$ (and $F_0(\ket{G_2}) = 121/128$) for the two-step three-qubit Grover output state (`549` exact integer dual checks), and compares the period-$3$ equatorial extent $\xi(\ket{R}^{\otimes f}) = (\cos(\pi/24)/\cos(\pi/8))^{2f}$ against a planar Ising $S$-join Fisher–Kasteleyn Pfaffian reduction, giving the exact connected even-subset coefficient mass $M_{\mathrm{even}}(G,b) = 2^{\Omega(f)}$ alongside exact $\mathbb{Z}[\omega]$ gadget checks and scale-adaptive numerical cross-checks.
 
 ## Explicit Scope & Non-Claims
 
-- **Ordinary BPP versus BQP remains strictly open.** Nothing in this package proves general stabilizer-extent multiplicativity (false by Heimendahl et al. 2021) or unconditional classical circuit lower bounds.
+- **Ordinary BPP versus BQP remains strictly open.** Nothing in this package proves general stabilizer-extent multiplicativity (false by Heimendahl et al. 2021) or unconditional classical simulation or circuit lower bounds. Product-resource extents and magnetic-field expansion masses characterize those specific expansion schemes, not arbitrary classical algorithms.
 - **Informal AI-assisted preprint:** Proofs, exposition, and executable checks were developed with AI assistance; this package is **not** Lean-formalized (see [`lean-certification-plan.md`](lean-certification-plan.md)) and has **not** undergone external human peer review.
 
 ## Reproducibility
 
-Requires Python 3.10+ (standard library only, zero external packages; runtime ~2 seconds):
+Requires Python 3.10+ (standard library only, zero external packages; runtime is machine-dependent, typically ~1–3 seconds):
 
 ```bash
 python -B -W error verify.py
 ```
 
-To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0:
+`verify.py` separates checks explicitly into (1) exact integer / `Fraction` / $\mathbb{Z}[\omega]$ algebraic checks, (2) double-precision floating-point cross-checks (including a 5-scale coordinate-rescaling regression test for `PlanarFisherKasteleyn`), and (3) one seeded empirical Monte Carlo benchmark (RNG seed `20261212`).
+
+To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0 (`SOURCE_DATE_EPOCH=1796688000`; SHA-256 `BE2302CBCFD424F9CAB6B29B442B902151D117D68F8971B6DF5CDDF934523DDE`):
 
 ```bash
 SOURCE_DATE_EPOCH=1796688000 tectonic manuscript.tex
