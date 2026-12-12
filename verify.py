@@ -40,8 +40,8 @@ Checks performed (categorized by arithmetic exactness):
      (`Alg FK-Join`) against the exact Z[omega] gadget probabilities (tolerance < 1e-12);
    - Cross-check of `Alg FK-Join` against 2^9 brute force on a degree-4 non-Clifford
      complex-coupling 3x3 planar grid across 4 correlation subsets, 5 uniform coordinate
-     scales (1.0..0.001), and 3 sheared affine embeddings ((c+r, 0.01*r), (c+2*r, 0.1*r),
-     (c+0.5*r, 0.01*r)) using scale-protected error |z_pf - z_bf|/max(1, |z_bf|).
+     scales (1.0..0.001), and 4 sheared affine embeddings (down to 2^{-60} shear with
+     shuffled edge order) using scale-protected error |z_pf - z_bf|/max(1, |z_bf|).
 
 3. Seeded empirical Monte Carlo benchmark:
    - `Alg Slice-CCZ` on a connected 60-variable, 54-cubic-term scaled cubic exponential sum
@@ -53,6 +53,7 @@ import math
 import time
 from collections import deque
 from fractions import Fraction
+from functools import cmp_to_key
 from itertools import product
 from random import Random
 
@@ -599,8 +600,29 @@ class PlanarFisherKasteleyn:
             adj[u].append((v, eid))
             adj[v].append((u, eid))
         for u in range(self.orig_n):
-            ux, uy = coords[u]
-            adj[u].sort(key=lambda item: math.atan2(coords[item[0]][1] - uy, coords[item[0]][0] - ux))
+            ux, uy = Fraction(coords[u][0]), Fraction(coords[u][1])
+            vecs = {}
+            for nb, eid in adj[u]:
+                dx = Fraction(coords[nb][0]) - ux
+                dy = Fraction(coords[nb][1]) - uy
+                assert dx != 0 or dy != 0, "Degenerate coincident endpoints in planar embedding"
+                # Upper half-plane (dy > 0, or dy == 0 and dx > 0) = 0; lower half-plane = 1
+                half = 0 if (dy > 0 or (dy == 0 and dx > 0)) else 1
+                vecs[eid] = (half, dx, dy)
+
+            def cmp_ccw(item1, item2):
+                h1, dx1, dy1 = vecs[item1[1]]
+                h2, dx2, dy2 = vecs[item2[1]]
+                if h1 != h2:
+                    return -1 if h1 < h2 else 1
+                cross = dx1 * dy2 - dy1 * dx2
+                if cross > 0:
+                    return -1
+                if cross < 0:
+                    return 1
+                raise ValueError("Collinear overlapping incident edges in planar embedding")
+
+            adj[u].sort(key=cmp_to_key(cmp_ccw))
 
         # Step 1: Combinatorial degree-4 vertex splitting preserving cyclic rotation order
         h_n = 0
@@ -1371,12 +1393,17 @@ def main():
         ("shear(c+r,0.01r)", [(float(c + r), 0.01 * r) for r in range(3) for c in range(3)]),
         ("shear(c+2r,0.1r)", [(float(c + 2 * r), 0.1 * r) for r in range(3) for c in range(3)]),
         ("shear(c+0.5r,0.01r)", [(c + 0.5 * r, 0.01 * r) for r in range(3) for c in range(3)]),
+        ("shear(2^-60*r,c+r)", [(float(2**-60 * r), float(c + r)) for r in range(3) for c in range(3)]),
     ]
+    shuffled_edges33 = edges33[:]
+    Random(1).shuffle(shuffled_edges33)
     max_fk_err = 0.0
-    for _, coords33_s in embeddings33:
-        fk33 = PlanarFisherKasteleyn(coords33_s, edges33)
+    for label_emb, coords33_s in embeddings33:
+        use_edges = shuffled_edges33 if label_emb == "shear(2^-60*r,c+r)" else edges33
+        use_K = [K33[edges33.index(e)] for e in use_edges]
+        fk33 = PlanarFisherKasteleyn(coords33_s, use_edges)
         for S_test in S_tests:
-            z_pf = fk33.eval_Z_S(K33, S_test)
+            z_pf = fk33.eval_Z_S(use_K, S_test)
             z_bf = bf_vals[frozenset(S_test)]
             max_fk_err = max(max_fk_err, abs(z_pf - z_bf) / max(1.0, abs(z_bf)))
     assert max_fk_err < 1e-13
@@ -1384,7 +1411,7 @@ def main():
     print(f"  * Exact Fraction primal/dual + {total_grov}/549 exact integer dual checks for |G_2>: xi(|G_2>) = 25/18 PASS")
     print(f"  * Period-3 |R>: xi(|R>) = {xi_R:.8f} = (cos(pi/24)/cos(pi/8))^2 < xi(|T>) = {xi_T:.8f}")
     print("  * 12-pulse (f=10) gadgets: exact Z[omega] (3549/4096, 3/4096) & float `Alg R-Clif`/`Alg FK-Join` PASS (< 1e-12)")
-    print(f"  * Degree-4 3x3 non-Clifford grid across 8 scaled/sheared embeddings: max scale-protected err = {max_fk_err:.2e}")
+    print(f"  * Degree-4 3x3 non-Clifford grid across 9 scaled/sheared embeddings (down to 2^-60): max err = {max_fk_err:.2e}")
 
     elapsed = time.perf_counter() - t0
     print("\n" + "=" * 100)

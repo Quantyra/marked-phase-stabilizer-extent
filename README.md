@@ -24,9 +24,9 @@ Requires Python 3.10+ (standard library only, zero external packages; runtime is
 python -B -W error verify.py
 ```
 
-`verify.py` separates checks explicitly into (1) exact integer / `Fraction` / $\mathbb{Q}(\sqrt{2})$ / $\mathbb{Z}[\omega]$ algebraic checks, (2) double-precision floating-point cross-checks (including an 8-embedding uniform-scale and affine-shear regression test for our purely combinatorial rotation-system `PlanarFisherKasteleyn`), and (3) one seeded empirical Monte Carlo benchmark (RNG seed `20261212`).
+`verify.py` separates checks explicitly into (1) exact integer / `Fraction` / $\mathbb{Q}(\sqrt{2})$ / $\mathbb{Z}[\omega]$ algebraic checks, (2) double-precision floating-point cross-checks (including a 9-embedding uniform-scale and affine-shear regression test down to $2^{-60}$ shear with shuffled edge order for our purely combinatorial rotation-system `PlanarFisherKasteleyn` using exact rational orientation predicates), and (3) one seeded empirical Monte Carlo benchmark (RNG seed `20261212`).
 
-To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0 using its default TeXLive 2022.0 bundle (`SOURCE_DATE_EPOCH=1796688000`; SHA-256 `FB88D4FC8B9E9DC3747D7CD0C176CE8FED5D0B1442C576C9DC317C6F400F973B`, reproducible bit-for-bit on the same TeX bundle):
+To rebuild `manuscript.pdf` deterministically with Tectonic 0.17.0 using its default TeXLive 2022.0 bundle (`SOURCE_DATE_EPOCH=1796688000`; SHA-256 `9D1440B03A1127C5D288F5009AC040D54DD7DAA216D15115FAF3D1BE857CEABE`, reproducible bit-for-bit on the same TeX bundle):
 
 ```bash
 SOURCE_DATE_EPOCH=1796688000 tectonic manuscript.tex
