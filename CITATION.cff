@@ -1,0 +1,24 @@
+cff-version: "1.2.0"
+message: "Please cite this informal preprint when using these results. Ordinary BPP versus BQP remains open; not Lean-certified or peer-reviewed."
+title: "Exact Stabilizer Extent and Multiplicativity of Single-Marked Multi-Controlled Phase States, Overlapping CCZ Stars, and Period-3 Resource States"
+authors:
+  - family-names: Fredriksen
+    given-names: Daniel
+    affiliation: Quantyra Inc.
+    orcid: "https://orcid.org/0009-0002-9123-7435"
+version: "0.9.0-draft"
+license: CC-BY-4.0
+url: "https://github.com/Quantyra/marked-phase-stabilizer-extent"
+repository-code: "https://github.com/Quantyra/marked-phase-stabilizer-extent"
+date-released: "2026-12-12"
+
+preferred-citation:
+  type: unpublished
+  title: "Exact Stabilizer Extent and Multiplicativity of Single-Marked Multi-Controlled Phase States, Overlapping CCZ Stars, and Period-3 Resource States"
+  authors:
+    - family-names: Fredriksen
+      given-names: Daniel
+      affiliation: Quantyra Inc.
+      orcid: "https://orcid.org/0009-0002-9123-7435"
+  year: 2026
+  notes: "Informal AI-assisted mathematical preprint with executable Python checks; not Lean-formalized or peer-reviewed; ordinary BPP versus BQP remains open."
